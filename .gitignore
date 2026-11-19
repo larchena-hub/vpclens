@@ -12,3 +12,4 @@ bench/routing/*.html
 # private / OS
 notes/
 .DS_Store
+.venv/
