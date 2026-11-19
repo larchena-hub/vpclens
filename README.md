@@ -2,7 +2,7 @@
 
 *Effective internet-exposure analysis for AWS VPCs — every finding comes with the path that proves it.*
 
-**[Live demo →](https://YOUR-GITHUB-USER.github.io/vpclens/)** (a fictional account; nothing to install)
+**[Live demo →](https://larchena-hub.github.io/vpclens/)** (a fictional account; nothing to install)
 
 **What can the internet actually reach in your AWS account?** VPC Lens doesn't just ask which security
 groups are open. It works out which workloads are *effectively* reachable once route tables, network ACLs
@@ -53,7 +53,7 @@ two things — how severe a finding is and which attack you're tracing. Light an
 ## Quick start
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USER/vpclens && cd vpclens
+git clone https://github.com/larchena-hub/vpclens && cd vpclens
 pip install -e .                      # Python 3.11+; runtime dependency: boto3
 
 vpclens demo -o demo.html             # built-in "Acme Payments" environment, no AWS needed

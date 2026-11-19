@@ -17,9 +17,9 @@ keywords = ["aws", "vpc", "security", "cspm", "network", "visualization"]
 dev = ["pytest>=7", "moto[ec2,elbv2,rds,lambda,sts]>=5", "ruff>=0.6", "playwright>=1.40"]
 
 [project.urls]
-Homepage = "https://github.com/YOUR-GITHUB-USER/vpclens"
-Documentation = "https://github.com/YOUR-GITHUB-USER/vpclens/blob/main/docs/DESIGN.md"
-Demo = "https://YOUR-GITHUB-USER.github.io/vpclens/"
+Homepage = "https://github.com/larchena-hub/vpclens"
+Documentation = "https://github.com/larchena-hub/vpclens/blob/main/docs/DESIGN.md"
+Demo = "https://larchena-hub.github.io/vpclens/"
 
 [project.scripts]
 vpclens = "vpclens.cli:main"

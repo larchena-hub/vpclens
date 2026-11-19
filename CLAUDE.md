@@ -84,7 +84,7 @@ screenshots, and re-run the tests (`test_render_embeds_router` checks the router
 
 ## Open threads
 
-- Owner actions (need Luca's accounts): create the public GitHub repo and replace `YOUR-GITHUB-USER`
+- Owner actions (need Luca's accounts): ~~create the public GitHub repo and replace `YOUR-GITHUB-USER`~~ (done: github.com/larchena-hub/vpclens)
   (README, pyproject, `vpclens/__init__.py`); enable GitHub Pages (Source: GitHub Actions); run the Terraform
   lab in a throwaway account → `scan` → `scripts/validate_against_naa.py --out examples/terraform-lab/RESULTS.md`
   → `terraform destroy` → commit RESULTS.md; PyPI trusted publishing, then tag v0.3.0; rewrite the README's
