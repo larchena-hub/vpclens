@@ -1,0 +1,553 @@
+{
+ "name": "VPC Lens",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Light (paper)"
+   },
+   {
+    "id": "dark",
+    "name": "Dark"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "paper",
+    "value": {
+     "light": "#FBFAF7",
+     "dark": "#15171C"
+    },
+    "usage": "Page and map background. Everything sits on paper; no other page ground."
+   },
+   {
+    "name": "paper-2",
+    "value": {
+     "light": "#F2F0EA",
+     "dark": "#1D2026"
+    },
+    "usage": "Report rail and detail panel ground; alternate Availability Zone bands on the map; row hover."
+   },
+   {
+    "name": "paper-3",
+    "value": {
+     "light": "#E8E5DD",
+     "dark": "#262A31"
+    },
+    "usage": "Pressed/active control fill; code-block ground."
+   },
+   {
+    "name": "ink",
+    "value": {
+     "light": "#1B1F24",
+     "dark": "#ECE9E1"
+    },
+    "usage": "Primary text and all drawing strokes (boundaries, connections, rules) on paper and paper-2. 15.9:1 light, 14.8:1 dark."
+   },
+   {
+    "name": "ink-2",
+    "value": {
+     "light": "#454B53",
+     "dark": "#C2BEB5"
+    },
+    "usage": "Secondary text (resource IDs under names, evidence lines) on paper and paper-2. ≥7.7:1."
+   },
+   {
+    "name": "ink-3",
+    "value": {
+     "light": "#646A72",
+     "dark": "#9A968E"
+    },
+    "usage": "Tertiary text: captions, CIDR dimension labels, timestamps, de-emphasised map labels while a finding is focused. ≥4.8:1 on paper and paper-2."
+   },
+   {
+    "name": "hairline",
+    "value": {
+     "light": "#C8C4B9",
+     "dark": "#3A3E46"
+    },
+    "usage": "Non-meaningful separators only (list dividers, panel edges). Never the only cue for anything."
+   },
+   {
+    "name": "map-faint",
+    "value": {
+     "light": "#B9B5AA",
+     "dark": "#4A4E56"
+    },
+    "usage": "Map connections and boundaries that are NOT involved while a finding is hovered or pinned. Decorative by design (the involved ones carry the meaning)."
+   },
+   {
+    "name": "hatch",
+    "value": {
+     "light": "#D8D4CA",
+     "dark": "#30343B"
+    },
+    "usage": "45° hatch lines inside public subnets and on void/incomplete stamps."
+   },
+   {
+    "name": "focus",
+    "value": {
+     "light": "#1B1F24",
+     "dark": "#ECE9E1"
+    },
+    "usage": "Keyboard focus ring: 2px solid, 2px offset, on every surface. Monochrome on purpose — colour has two jobs only."
+   },
+   {
+    "name": "icon-plate",
+    "value": {
+     "light": "#FBFAF7",
+     "dark": "#D9D5CC"
+    },
+    "usage": "Square plate 3px clear around every AWS icon. Invisible in light; in dark it keeps dark glyphs (Internet, outlined service icons) legible without touching the icon itself."
+   },
+   {
+    "name": "sev-critical",
+    "value": {
+     "light": "#8A0029",
+     "dark": "#FF5C7A"
+    },
+    "usage": "Critical severity fill (badge, map severity badge). Pair with on-sev-critical text."
+   },
+   {
+    "name": "on-sev-critical",
+    "value": {
+     "light": "#FFFFFF",
+     "dark": "#15171C"
+    },
+    "usage": "Text on sev-critical. 9.9:1 light, 5.6:1 dark."
+   },
+   {
+    "name": "sev-critical-text",
+    "value": {
+     "light": "#8A0029",
+     "dark": "#FF7A92"
+    },
+    "usage": "The word 'Critical' set as coloured text on paper/paper-2. ≥6.6:1."
+   },
+   {
+    "name": "sev-high",
+    "value": {
+     "light": "#F2A900",
+     "dark": "#F7A600"
+    },
+    "usage": "High severity fill. Amber, deliberately not orange: EC2's icon orange (#ED7100) must not read as 'High'. Light theme: always with a 1px ink outline (fill is 1.9:1 on paper)."
+   },
+   {
+    "name": "on-sev-high",
+    "value": {
+     "light": "#1B1F24",
+     "dark": "#1B1F24"
+    },
+    "usage": "Text on sev-high. 8.2:1."
+   },
+   {
+    "name": "sev-high-text",
+    "value": {
+     "light": "#7A4F00",
+     "dark": "#F7B733"
+    },
+    "usage": "The word 'High' as coloured text on paper/paper-2. ≥6.3:1."
+   },
+   {
+    "name": "sev-medium",
+    "value": {
+     "light": "#F2D56A",
+     "dark": "#F7DC6F"
+    },
+    "usage": "Medium severity fill. Light theme: always with a 1px ink outline (1.4:1 on paper)."
+   },
+   {
+    "name": "on-sev-medium",
+    "value": {
+     "light": "#1B1F24",
+     "dark": "#1B1F24"
+    },
+    "usage": "Text on sev-medium. 11.4:1."
+   },
+   {
+    "name": "sev-medium-text",
+    "value": {
+     "light": "#665400",
+     "dark": "#F7DC6F"
+    },
+    "usage": "The word 'Medium' as coloured text on paper/paper-2. ≥6.5:1."
+   },
+   {
+    "name": "sev-low",
+    "value": {
+     "light": "#5E6369",
+     "dark": "#A8ADB3"
+    },
+    "usage": "Low severity fill: neutral by design — low and informational recede."
+   },
+   {
+    "name": "on-sev-low",
+    "value": {
+     "light": "#FFFFFF",
+     "dark": "#15171C"
+    },
+    "usage": "Text on sev-low. 6.1:1 light, 7.3:1 dark."
+   },
+   {
+    "name": "sev-low-text",
+    "value": {
+     "light": "#4F545A",
+     "dark": "#B4B9BF"
+    },
+    "usage": "The word 'Low' as text on paper/paper-2. ≥6.7:1."
+   },
+   {
+    "name": "sev-info",
+    "value": {
+     "light": "#D3D0C8",
+     "dark": "#4A4E55"
+    },
+    "usage": "Informational fill. Light theme with a 1px ink outline."
+   },
+   {
+    "name": "on-sev-info",
+    "value": {
+     "light": "#1B1F24",
+     "dark": "#FFFFFF"
+    },
+    "usage": "Text on sev-info. 10.8:1 light, 8.4:1 dark."
+   },
+   {
+    "name": "sev-info-text",
+    "value": {
+     "light": "#646A72",
+     "dark": "#9A968E"
+    },
+    "usage": "The word 'Informational' as text on paper/paper-2. ≥4.8:1."
+   },
+   {
+    "name": "path-1",
+    "value": {
+     "light": "#0072B2",
+     "dark": "#3A8FD6"
+    },
+    "usage": "First attack path colour (Okabe–Ito blue). Bold path line, hop balloons, its finding's colour key in the rail."
+   },
+   {
+    "name": "path-2",
+    "value": {
+     "light": "#56B4E9",
+     "dark": "#8FD3FF"
+    },
+    "usage": "Second attack path (sky). Light theme: 2.2:1 on paper, so ALWAYS drawn with the ink casing."
+   },
+   {
+    "name": "path-3",
+    "value": {
+     "light": "#009E73",
+     "dark": "#12A883"
+    },
+    "usage": "Third attack path (bluish green)."
+   },
+   {
+    "name": "path-4",
+    "value": {
+     "light": "#CC79A7",
+     "dark": "#E59BC6"
+    },
+    "usage": "Fourth attack path (reddish purple). Light theme: 2.9:1, so ALWAYS cased."
+   },
+   {
+    "name": "path-5",
+    "value": {
+     "light": "#4B2A99",
+     "dark": "#9C86FF"
+    },
+    "usage": "Fifth attack path (indigo). Beyond five: reuse 1–5 with dash patterns and numbered bullets."
+   },
+   {
+    "name": "path-casing",
+    "value": {
+     "light": "#1B1F24",
+     "dark": "#15171C"
+    },
+    "usage": "1px casing either side of every attack path line, so all path colours hold ≥3:1 against paper."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Atkinson Hyperlegible Next",
+    "file": "fonts/AtkinsonHyperlegibleNext-Variable.woff2",
+    "weight": "200 800",
+    "style": "normal"
+   },
+   {
+    "family": "Atkinson Hyperlegible Mono",
+    "file": "fonts/AtkinsonHyperlegibleMono-Variable.woff2",
+    "weight": "200 800",
+    "style": "normal"
+   }
+  ],
+  "families": {
+   "sans": "\"Atkinson Hyperlegible Next\", system-ui, sans-serif",
+   "mono": "\"Atkinson Hyperlegible Mono\", ui-monospace, Consolas, monospace"
+  },
+  "groups": [
+   {
+    "name": "Report",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "grade",
+      "fontSize": "44px",
+      "lineHeight": "44px",
+      "fontWeight": 700,
+      "sample": "F",
+      "usage": "The account grade letter in the verdict block and title block. Nowhere else."
+     },
+     {
+      "name": "title",
+      "fontSize": "20px",
+      "lineHeight": "26px",
+      "fontWeight": 600,
+      "sample": "prod-payments · us-west-2",
+      "usage": "Report title / account line at the top of the rail."
+     },
+     {
+      "name": "section",
+      "fontSize": "15px",
+      "lineHeight": "20px",
+      "fontWeight": 700,
+      "sample": "1  Exposed now",
+      "usage": "Numbered report sections (1 Exposed now, 2 One change away, 3 Fixes, 4 Hardening). Sentence case, preceded by its number; ruled above in ink."
+     },
+     {
+      "name": "body",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "sample": "SSH (22) reachable from the internet on prod-bastion",
+      "usage": "Finding titles, descriptions, remediation prose."
+     },
+     {
+      "name": "body-strong",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 600,
+      "sample": "prod-bastion",
+      "usage": "Resource names inside sentences; verdict sentence."
+     },
+     {
+      "name": "small",
+      "fontSize": "12.5px",
+      "lineHeight": "17px",
+      "fontWeight": 400,
+      "sample": "collected 2026-11-14 18:00 UTC",
+      "usage": "Captions, metadata, helper text. Colour ink-3 or ink-2."
+     },
+     {
+      "name": "label",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 600,
+      "sample": "Allowed by",
+      "usage": "Field and sub-section labels in sentence case. Never uppercase, never letter-spaced."
+     }
+    ]
+   },
+   {
+    "name": "Data",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "mono",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 400,
+      "sample": "sg-0bastion000000000 · 0.0.0.0/0 → tcp/22",
+      "usage": "IDs, CIDRs, ports, rule text, CLI commands. Only for machine strings — never for numbers in prose, counts or headings."
+     },
+     {
+      "name": "mono-small",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "sample": "i-0b4571on1a2b3c4d5",
+      "usage": "Secondary IDs under resource names; CIDR dimension labels on map boundaries."
+     }
+    ]
+   },
+   {
+    "name": "Map",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "map-boundary",
+      "fontSize": "13px",
+      "lineHeight": "16px",
+      "fontWeight": 700,
+      "sample": "VPC prod-payments",
+      "usage": "Boundary title tabs (VPC, subnet, AZ). Stays ≥11px on screen at any zoom (semantic zoom hides nodes before titles)."
+     },
+     {
+      "name": "map-node",
+      "fontSize": "12px",
+      "lineHeight": "15px",
+      "fontWeight": 400,
+      "sample": "prod-bastion",
+      "usage": "Resource labels under AWS icons. Hidden (not shrunk) below 10px rendered size."
+     },
+     {
+      "name": "map-hop",
+      "fontSize": "11px",
+      "lineHeight": "11px",
+      "fontWeight": 700,
+      "sample": "2",
+      "usage": "Numbers inside attack-path hop balloons."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Gap between a label and its value; icon-to-label gap on the map."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Row internal gaps; badge padding (horizontal)."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Finding row vertical padding; detail panel field spacing."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Rail and panel side padding; gap between findings groups."
+   },
+   {
+    "name": "space-6",
+    "value": "24px",
+    "usage": "Between numbered report sections; map boundary inner padding."
+   },
+   {
+    "name": "space-8",
+    "value": "32px",
+    "usage": "Map grid pitch (nodes sit on a 32px grid); outer canvas margin."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-0",
+    "value": "0px",
+    "usage": "Default for everything: boundaries, panels, rows, buttons. Drafting is square."
+   },
+   {
+    "name": "radius-1",
+    "value": "2px",
+    "usage": "Only severity badges, keyboard keys and the hop balloon's tail. Nothing pill-shaped anywhere."
+   }
+  ]
+ },
+ "stroke": {
+  "note": "Line weights. Weight states importance; dash states type (see dash).",
+  "tokens": [
+   {
+    "name": "stroke-hair",
+    "value": "0.75px",
+    "usage": "SG reference lines (on focus only); hatch."
+   },
+   {
+    "name": "stroke-thin",
+    "value": "1px",
+    "usage": "Subnet boundaries, LB→target fan-out, endpoint routes, UI rules, badge outlines."
+   },
+   {
+    "name": "stroke-regular",
+    "value": "1.5px",
+    "usage": "Routes (subnet→gateway), NAT egress, VPC peering, Region boundary."
+   },
+   {
+    "name": "stroke-medium",
+    "value": "2px",
+    "usage": "VPC boundary; TGW attachments; involved boundaries while a finding is focused; focus ring."
+   },
+   {
+    "name": "stroke-heavy",
+    "value": "3px",
+    "usage": "Internet ↔ IGW trunk."
+   },
+   {
+    "name": "stroke-path",
+    "value": "4.5px",
+    "usage": "Attack path lines (path-N colour), plus 1px path-casing on each side."
+   }
+  ]
+ },
+ "dash": {
+  "note": "SVG stroke-dasharray values; solid = no dash. Dash states the KIND of connection.",
+  "tokens": [
+   {
+    "name": "dash-short",
+    "value": "4 3",
+    "usage": "Gateway VPC endpoint routes; latent (blocked) attack paths."
+   },
+   {
+    "name": "dash-long",
+    "value": "12 4",
+    "usage": "Region boundary; Availability Zone band edge."
+   },
+   {
+    "name": "dash-chain",
+    "value": "8 3 2 3",
+    "usage": "VPC peering (a relationship, not a wire — drafting 'chain' line)."
+   },
+   {
+    "name": "dash-phantom",
+    "value": "12 3 2 3 2 3",
+    "usage": "Security-group references (shown on focus only)."
+   },
+   {
+    "name": "dash-dot",
+    "value": "1.5 4",
+    "usage": "Paths 6–10: path colours 1–5 reused dotted."
+   }
+  ]
+ },
+ "size": {
+  "note": "Fixed sizes for map marks.",
+  "tokens": [
+   {
+    "name": "icon-map",
+    "value": "32px",
+    "usage": "AWS resource icons on the map (64px sources stay sharp at 2×). Never scaled up."
+   },
+   {
+    "name": "icon-rail",
+    "value": "20px",
+    "usage": "AWS icon beside a resource name in the rail and detail panel."
+   },
+   {
+    "name": "hop-balloon",
+    "value": "18px",
+    "usage": "Numbered circle on an attack path at each control it passes (route, NACL, SG, listener)."
+   },
+   {
+    "name": "rail-width",
+    "value": "360px",
+    "usage": "Report rail width."
+   },
+   {
+    "name": "panel-width",
+    "value": "380px",
+    "usage": "Detail panel width (opens when a finding or resource is pinned)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+# Copy to .vpclens.toml in the directory you run vpclens from (or pass --suppressions FILE).
+# Every suppression needs a reason and an expiry date; expired ones come back as findings.
+
+[[suppress]]
+fingerprint = "SUBNET-AUTO-PUBLIC-IP:subnet-0devpub0000000000"
+reason = "dev-public is a sandbox subnet; instances there are disposable"
+owner = "platform-team"
+expires = 2027-03-31
+
+[[suppress]]
+rule = "VPC-NO-FLOW-LOGS"
+resource = "dev-*"            # glob on resource id or name
+reason = "Dev VPC flow logs disabled for cost; revisit at next budget review"
+owner = "secops"
+expires = 2027-01-15

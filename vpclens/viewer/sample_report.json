@@ -1,0 +1,2203 @@
+{
+  "meta": {
+    "tool": "vpclens",
+    "version": "0.1.0",
+    "generated_at": "2026-11-14T20:00:00Z",
+    "account_id": "123456789012",
+    "region": "us-west-2",
+    "source": "demo"
+  },
+  "summary": {
+    "vpcs": 2,
+    "subnets": 8,
+    "resources": 19,
+    "internet_exposed": 3,
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 4,
+      "medium": 5,
+      "low": 2,
+      "info": 1
+    },
+    "score": 38
+  },
+  "nodes": [
+    {
+      "parent": null,
+      "vpc_id": null,
+      "subnet_id": null,
+      "az": null,
+      "severity": null,
+      "exposed": false,
+      "attrs": {},
+      "tags": {},
+      "id": "internet",
+      "type": "internet",
+      "label": "Internet"
+    },
+    {
+      "parent": null,
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": null,
+      "az": null,
+      "severity": "medium",
+      "exposed": false,
+      "attrs": {
+        "cidr_blocks": [
+          "10.0.0.0/16"
+        ],
+        "ipv6_cidr": "2600:1f14:abc:de00::/56",
+        "flow_logs": true,
+        "flow_logs_destination": "cloudwatch:/vpc/prod",
+        "dns_hostnames": true,
+        "is_default": false
+      },
+      "tags": {
+        "Name": "prod-vpc",
+        "Environment": "production",
+        "Owner": "platform-team",
+        "CostCenter": "cc-4410"
+      },
+      "id": "vpc-0a1b2c3d4e5f60001",
+      "type": "vpc",
+      "label": "prod-vpc",
+      "cidr": "10.0.0.0/16"
+    },
+    {
+      "parent": null,
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": null,
+      "az": null,
+      "severity": "medium",
+      "exposed": false,
+      "attrs": {
+        "cidr_blocks": [
+          "10.1.0.0/16"
+        ],
+        "flow_logs": false,
+        "dns_hostnames": true,
+        "is_default": false
+      },
+      "tags": {
+        "Name": "shared-services-vpc",
+        "Environment": "shared",
+        "Owner": "infra-team"
+      },
+      "id": "vpc-0f9e8d7c6b5a40002",
+      "type": "vpc",
+      "label": "shared-services-vpc",
+      "cidr": "10.1.0.0/16"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa1pub0000000a1",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": true,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "prod-public-a",
+        "Tier": "public"
+      },
+      "id": "subnet-0aa1pub0000000a1",
+      "type": "subnet",
+      "label": "prod-public-a",
+      "public": true,
+      "cidr": "10.0.0.0/24"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb1pub0000000b1",
+      "az": "us-west-2b",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": true,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "prod-public-b",
+        "Tier": "public"
+      },
+      "id": "subnet-0bb1pub0000000b1",
+      "type": "subnet",
+      "label": "prod-public-b",
+      "public": true,
+      "cidr": "10.0.1.0/24"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa2app0000000a2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": false,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "prod-app-a",
+        "Tier": "app"
+      },
+      "id": "subnet-0aa2app0000000a2",
+      "type": "subnet",
+      "label": "prod-app-a",
+      "public": false,
+      "cidr": "10.0.10.0/24"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb2app0000000b2",
+      "az": "us-west-2b",
+      "severity": "low",
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": false,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "prod-app-b",
+        "Tier": "app"
+      },
+      "id": "subnet-0bb2app0000000b2",
+      "type": "subnet",
+      "label": "prod-app-b",
+      "public": false,
+      "cidr": "10.0.11.0/24"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa3dat0000000a3",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": false,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "prod-data-a",
+        "Tier": "data"
+      },
+      "id": "subnet-0aa3dat0000000a3",
+      "type": "subnet",
+      "label": "prod-data-a",
+      "public": false,
+      "cidr": "10.0.20.0/24"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb3dat0000000b3",
+      "az": "us-west-2b",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": false,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "prod-data-b",
+        "Tier": "data"
+      },
+      "id": "subnet-0bb3dat0000000b3",
+      "type": "subnet",
+      "label": "prod-data-b",
+      "public": false,
+      "cidr": "10.0.21.0/24"
+    },
+    {
+      "parent": "vpc-0f9e8d7c6b5a40002",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": "subnet-0cc1shp0000000c1",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": true,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "shared-public-a",
+        "Tier": "public"
+      },
+      "id": "subnet-0cc1shp0000000c1",
+      "type": "subnet",
+      "label": "shared-public-a",
+      "public": true,
+      "cidr": "10.1.0.0/24"
+    },
+    {
+      "parent": "vpc-0f9e8d7c6b5a40002",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": "subnet-0cc2shv0000000c2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "available_ips": 248,
+        "map_public_ip_on_launch": false,
+        "default_for_az": false
+      },
+      "tags": {
+        "Name": "shared-private-a",
+        "Tier": "private"
+      },
+      "id": "subnet-0cc2shv0000000c2",
+      "type": "subnet",
+      "label": "shared-private-a",
+      "public": false,
+      "cidr": "10.1.1.0/24"
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": null,
+      "az": null,
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "state": "attached"
+      },
+      "tags": {
+        "Name": "prod-igw"
+      },
+      "id": "igw-0d1e2f3a4b5c60001",
+      "type": "igw",
+      "label": "prod-igw"
+    },
+    {
+      "parent": "vpc-0f9e8d7c6b5a40002",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": null,
+      "az": null,
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "state": "attached"
+      },
+      "tags": {
+        "Name": "shared-igw"
+      },
+      "id": "igw-0a9b8c7d6e5f40002",
+      "type": "igw",
+      "label": "shared-igw"
+    },
+    {
+      "parent": "subnet-0aa1pub0000000a1",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa1pub0000000a1",
+      "az": "us-west-2a",
+      "severity": "low",
+      "exposed": false,
+      "attrs": {
+        "connectivity": "public",
+        "elastic_ip": "eipalloc-0a1b2c3d",
+        "state": "available"
+      },
+      "tags": {
+        "Name": "prod-nat-a"
+      },
+      "id": "nat-0123456789abcdef0",
+      "type": "nat",
+      "label": "prod-nat-a",
+      "public_ips": [
+        "44.231.18.7"
+      ],
+      "private_ips": [
+        "10.0.0.200"
+      ],
+      "security_groups": []
+    },
+    {
+      "parent": "vpc-0a1b2c3d4e5f60001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": null,
+      "az": null,
+      "severity": "info",
+      "exposed": false,
+      "attrs": {
+        "service": "com.amazonaws.us-west-2.s3",
+        "endpoint_type": "Gateway",
+        "policy": "Full access (*)",
+        "route_tables": [
+          "rtb-0prodpublic00001",
+          "rtb-0prodprivate0002",
+          "rtb-0proddata000003"
+        ]
+      },
+      "tags": {
+        "Name": "s3-gateway-endpoint"
+      },
+      "id": "vpce-0s3gw1234567890ab",
+      "type": "vpce",
+      "label": "s3-gateway-endpoint",
+      "security_groups": [],
+      "private_ips": [],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0cc2shv0000000c2",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": "subnet-0cc2shv0000000c2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "service": "com.amazonaws.us-west-2.ssm",
+        "endpoint_type": "Interface",
+        "private_dns": true
+      },
+      "tags": {
+        "Name": "ssm-interface-endpoint"
+      },
+      "id": "vpce-0ssm9876543210fe",
+      "type": "vpce",
+      "label": "ssm-interface-endpoint",
+      "security_groups": [
+        "sg-0shendpoint00001"
+      ],
+      "private_ips": [
+        "10.1.1.40"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": null,
+      "vpc_id": null,
+      "subnet_id": null,
+      "az": null,
+      "severity": "medium",
+      "exposed": false,
+      "attrs": {
+        "requester_vpc": "vpc-0a1b2c3d4e5f60001",
+        "accepter_vpc": "vpc-0f9e8d7c6b5a40002",
+        "status": "active",
+        "dns_resolution": false
+      },
+      "tags": {
+        "Name": "prod<->shared"
+      },
+      "id": "pcx-0e1f2a3b4c5d60001",
+      "type": "pcx",
+      "label": "prod<->shared"
+    },
+    {
+      "parent": "subnet-0aa1pub0000000a1",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa1pub0000000a1",
+      "az": "us-west-2a",
+      "severity": "critical",
+      "exposed": true,
+      "attrs": {
+        "instance_type": "t3.micro",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v1 allowed (optional)",
+        "iam_role": "bastion-ssm-role",
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "bastion-1",
+        "Role": "bastion"
+      },
+      "id": "i-0b45ba5710n000001",
+      "type": "instance",
+      "label": "bastion-1",
+      "security_groups": [
+        "sg-0bastion00000001"
+      ],
+      "private_ips": [
+        "10.0.0.25"
+      ],
+      "public_ips": [
+        "34.218.77.140"
+      ]
+    },
+    {
+      "parent": "subnet-0bb1pub0000000b1",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb1pub0000000b1",
+      "az": "us-west-2b",
+      "severity": "high",
+      "exposed": true,
+      "attrs": {
+        "instance_type": "m5.large",
+        "ami": "ami-0aa1legacy2019",
+        "state": "running",
+        "imds": "v1 allowed (optional)",
+        "iam_role": null,
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "legacy-web-1",
+        "Role": "web",
+        "Deprecated": "true"
+      },
+      "id": "i-0legacyweb0000002",
+      "type": "instance",
+      "label": "legacy-web-1",
+      "security_groups": [
+        "sg-0legacyweb000001"
+      ],
+      "private_ips": [
+        "10.0.1.80"
+      ],
+      "public_ips": [
+        "52.12.201.33"
+      ]
+    },
+    {
+      "parent": "subnet-0aa1pub0000000a1",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa1pub0000000a1",
+      "az": "us-west-2a",
+      "severity": "medium",
+      "exposed": true,
+      "attrs": {
+        "lb_type": "application",
+        "scheme": "internet-facing",
+        "dns_name": "prod-web-alb-1203345.us-west-2.elb.amazonaws.com",
+        "subnets": [
+          "subnet-0aa1pub0000000a1",
+          "subnet-0bb1pub0000000b1"
+        ],
+        "listeners": [
+          "HTTPS:443 (TLS 1.2)",
+          "HTTP:80 -> redirect 443"
+        ],
+        "waf": false,
+        "access_logs": false
+      },
+      "tags": {
+        "Name": "prod-web-alb"
+      },
+      "id": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188",
+      "type": "lb",
+      "label": "prod-web-alb",
+      "security_groups": [
+        "sg-0alb000000000001"
+      ],
+      "private_ips": [
+        "10.0.0.14",
+        "10.0.1.19"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0aa2app0000000a2",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa2app0000000a2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "instance_type": "c6i.large",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": "app-runtime-role",
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "app-1",
+        "Role": "app"
+      },
+      "id": "i-0app1aaaaaaaaaa03",
+      "type": "instance",
+      "label": "app-1",
+      "security_groups": [
+        "sg-0app0000000000001"
+      ],
+      "private_ips": [
+        "10.0.10.21"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0bb2app0000000b2",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb2app0000000b2",
+      "az": "us-west-2b",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "instance_type": "c6i.large",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": "app-runtime-role",
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "app-2",
+        "Role": "app"
+      },
+      "id": "i-0app2bbbbbbbbbb04",
+      "type": "instance",
+      "label": "app-2",
+      "security_groups": [
+        "sg-0app0000000000001"
+      ],
+      "private_ips": [
+        "10.0.11.37"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0aa2app0000000a2",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa2app0000000a2",
+      "az": "us-west-2a",
+      "severity": "medium",
+      "exposed": false,
+      "attrs": {
+        "instance_type": "m5.xlarge",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": "ci-admin-role",
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "jenkins-ci",
+        "Role": "ci"
+      },
+      "id": "i-0jenkins00000005",
+      "type": "instance",
+      "label": "jenkins-ci",
+      "security_groups": [
+        "sg-0jenkins000000001"
+      ],
+      "private_ips": [
+        "10.0.10.90"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0bb2app0000000b2",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb2app0000000b2",
+      "az": "us-west-2b",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": null,
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "queue-worker",
+        "Role": "worker"
+      },
+      "id": "i-0worker000000006",
+      "type": "instance",
+      "label": "queue-worker",
+      "security_groups": [
+        "sg-0app0000000000001"
+      ],
+      "private_ips": [
+        "10.0.11.60"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0aa2app0000000a2",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa2app0000000a2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "function": "order-processor",
+        "runtime": "python3.12",
+        "eni_id": "eni-0lambda00000007",
+        "role": "order-processor-role"
+      },
+      "tags": {
+        "Name": "order-processor"
+      },
+      "id": "eni-0lambda00000007",
+      "type": "lambda",
+      "label": "order-processor",
+      "security_groups": [
+        "sg-0lambda000000001"
+      ],
+      "private_ips": [
+        "10.0.10.155"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0aa3dat0000000a3",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0aa3dat0000000a3",
+      "az": "us-west-2a",
+      "severity": "high",
+      "exposed": false,
+      "attrs": {
+        "engine": "postgres 16.4",
+        "instance_class": "db.r6g.large",
+        "multi_az": true,
+        "standby_az": "us-west-2b",
+        "publicly_accessible": true,
+        "storage_encrypted": true,
+        "backup_retention_days": 7,
+        "subnet_group": "prod-data"
+      },
+      "tags": {
+        "Name": "prod-postgres"
+      },
+      "id": "db-prod-postgres",
+      "type": "rds",
+      "label": "prod-postgres",
+      "security_groups": [
+        "sg-0db000000000001"
+      ],
+      "private_ips": [
+        "10.0.20.44"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0bb3dat0000000b3",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "subnet_id": "subnet-0bb3dat0000000b3",
+      "az": "us-west-2b",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "interface_type": "rds",
+        "requester": "amazon-rds",
+        "description": "RDS Multi-AZ standby"
+      },
+      "tags": {
+        "Name": "prod-postgres-standby"
+      },
+      "id": "eni-0dbstandby00008",
+      "type": "eni",
+      "label": "prod-postgres-standby",
+      "security_groups": [
+        "sg-0db000000000001"
+      ],
+      "private_ips": [
+        "10.0.21.12"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0cc2shv0000000c2",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": "subnet-0cc2shv0000000c2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "instance_type": "m5.large",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": null,
+        "platform": "Windows",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "ad-dc-1",
+        "Role": "directory"
+      },
+      "id": "i-0addc0000000009",
+      "type": "instance",
+      "label": "ad-dc-1",
+      "security_groups": [
+        "sg-0shad0000000001"
+      ],
+      "private_ips": [
+        "10.1.1.10"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0cc2shv0000000c2",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": "subnet-0cc2shv0000000c2",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": null,
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "grafana",
+        "Role": "monitoring"
+      },
+      "id": "i-0grafana00000010",
+      "type": "instance",
+      "label": "grafana",
+      "security_groups": [
+        "sg-0monitor00000001"
+      ],
+      "private_ips": [
+        "10.1.1.55"
+      ],
+      "public_ips": []
+    },
+    {
+      "parent": "subnet-0cc1shp0000000c1",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "subnet_id": "subnet-0cc1shp0000000c1",
+      "az": "us-west-2a",
+      "severity": null,
+      "exposed": false,
+      "attrs": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0c2ab3b8efb09f272",
+        "state": "running",
+        "imds": "v2 required",
+        "iam_role": null,
+        "platform": "Linux/UNIX",
+        "launch_time": "2026-08-02T17:12:09Z"
+      },
+      "tags": {
+        "Name": "openvpn-hub",
+        "Role": "vpn"
+      },
+      "id": "i-0vpnhub000000011",
+      "type": "instance",
+      "label": "openvpn-hub",
+      "security_groups": [
+        "sg-0vpn00000000001"
+      ],
+      "private_ips": [
+        "10.1.0.12"
+      ],
+      "public_ips": [
+        "35.161.90.4"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "source": "internet",
+      "target": "igw-0d1e2f3a4b5c60001",
+      "type": "internet",
+      "label": "",
+      "attrs": {}
+    },
+    {
+      "id": "e-2",
+      "source": "internet",
+      "target": "igw-0a9b8c7d6e5f40002",
+      "type": "internet",
+      "label": "",
+      "attrs": {}
+    },
+    {
+      "id": "e-3",
+      "source": "subnet-0aa1pub0000000a1",
+      "target": "igw-0d1e2f3a4b5c60001",
+      "type": "route",
+      "label": "0.0.0.0/0, ::/0",
+      "attrs": {}
+    },
+    {
+      "id": "e-4",
+      "source": "subnet-0aa1pub0000000a1",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "route",
+      "label": "10.1.0.0/16",
+      "attrs": {}
+    },
+    {
+      "id": "e-5",
+      "source": "subnet-0aa1pub0000000a1",
+      "target": "vpce-0s3gw1234567890ab",
+      "type": "route",
+      "label": "pl-68a54001 (s3)",
+      "attrs": {}
+    },
+    {
+      "id": "e-6",
+      "source": "subnet-0bb1pub0000000b1",
+      "target": "igw-0d1e2f3a4b5c60001",
+      "type": "route",
+      "label": "0.0.0.0/0, ::/0",
+      "attrs": {}
+    },
+    {
+      "id": "e-7",
+      "source": "subnet-0bb1pub0000000b1",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "route",
+      "label": "10.1.0.0/16",
+      "attrs": {}
+    },
+    {
+      "id": "e-8",
+      "source": "subnet-0bb1pub0000000b1",
+      "target": "vpce-0s3gw1234567890ab",
+      "type": "route",
+      "label": "pl-68a54001 (s3)",
+      "attrs": {}
+    },
+    {
+      "id": "e-9",
+      "source": "subnet-0aa2app0000000a2",
+      "target": "nat-0123456789abcdef0",
+      "type": "route",
+      "label": "0.0.0.0/0",
+      "attrs": {}
+    },
+    {
+      "id": "e-10",
+      "source": "subnet-0aa2app0000000a2",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "route",
+      "label": "10.1.0.0/16",
+      "attrs": {}
+    },
+    {
+      "id": "e-11",
+      "source": "subnet-0aa2app0000000a2",
+      "target": "vpce-0s3gw1234567890ab",
+      "type": "route",
+      "label": "pl-68a54001 (s3)",
+      "attrs": {}
+    },
+    {
+      "id": "e-12",
+      "source": "subnet-0bb2app0000000b2",
+      "target": "nat-0123456789abcdef0",
+      "type": "route",
+      "label": "0.0.0.0/0",
+      "attrs": {}
+    },
+    {
+      "id": "e-13",
+      "source": "subnet-0bb2app0000000b2",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "route",
+      "label": "10.1.0.0/16",
+      "attrs": {}
+    },
+    {
+      "id": "e-14",
+      "source": "subnet-0bb2app0000000b2",
+      "target": "vpce-0s3gw1234567890ab",
+      "type": "route",
+      "label": "pl-68a54001 (s3)",
+      "attrs": {}
+    },
+    {
+      "id": "e-15",
+      "source": "subnet-0aa3dat0000000a3",
+      "target": "vpce-0s3gw1234567890ab",
+      "type": "route",
+      "label": "pl-68a54001 (s3)",
+      "attrs": {}
+    },
+    {
+      "id": "e-16",
+      "source": "subnet-0bb3dat0000000b3",
+      "target": "vpce-0s3gw1234567890ab",
+      "type": "route",
+      "label": "pl-68a54001 (s3)",
+      "attrs": {}
+    },
+    {
+      "id": "e-17",
+      "source": "subnet-0cc1shp0000000c1",
+      "target": "igw-0a9b8c7d6e5f40002",
+      "type": "route",
+      "label": "0.0.0.0/0",
+      "attrs": {}
+    },
+    {
+      "id": "e-18",
+      "source": "subnet-0cc2shv0000000c2",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "route",
+      "label": "10.0.0.0/16",
+      "attrs": {}
+    },
+    {
+      "id": "e-19",
+      "source": "subnet-0cc1shp0000000c1",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "route",
+      "label": "10.0.0.0/16",
+      "attrs": {}
+    },
+    {
+      "id": "e-20",
+      "source": "vpc-0a1b2c3d4e5f60001",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "peering",
+      "label": "pcx active",
+      "attrs": {}
+    },
+    {
+      "id": "e-21",
+      "source": "vpc-0f9e8d7c6b5a40002",
+      "target": "pcx-0e1f2a3b4c5d60001",
+      "type": "peering",
+      "label": "pcx active",
+      "attrs": {}
+    },
+    {
+      "id": "e-22",
+      "source": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188",
+      "target": "i-0app1aaaaaaaaaa03",
+      "type": "lb_target",
+      "label": "HTTP:8080",
+      "attrs": {}
+    },
+    {
+      "id": "e-23",
+      "source": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188",
+      "target": "i-0app2bbbbbbbbbb04",
+      "type": "lb_target",
+      "label": "HTTP:8080",
+      "attrs": {}
+    },
+    {
+      "id": "e-24",
+      "source": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188",
+      "target": "i-0app1aaaaaaaaaa03",
+      "type": "sg_ref",
+      "label": "tcp/8080",
+      "attrs": {}
+    },
+    {
+      "id": "e-25",
+      "source": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188",
+      "target": "i-0app2bbbbbbbbbb04",
+      "type": "sg_ref",
+      "label": "tcp/8080",
+      "attrs": {}
+    },
+    {
+      "id": "e-26",
+      "source": "i-0b45ba5710n000001",
+      "target": "i-0app1aaaaaaaaaa03",
+      "type": "sg_ref",
+      "label": "tcp/22",
+      "attrs": {}
+    },
+    {
+      "id": "e-27",
+      "source": "i-0b45ba5710n000001",
+      "target": "i-0app2bbbbbbbbbb04",
+      "type": "sg_ref",
+      "label": "tcp/22",
+      "attrs": {}
+    },
+    {
+      "id": "e-28",
+      "source": "i-0b45ba5710n000001",
+      "target": "i-0worker000000006",
+      "type": "sg_ref",
+      "label": "tcp/22",
+      "attrs": {}
+    },
+    {
+      "id": "e-29",
+      "source": "i-0b45ba5710n000001",
+      "target": "i-0legacyweb0000002",
+      "type": "sg_ref",
+      "label": "tcp/22",
+      "attrs": {}
+    },
+    {
+      "id": "e-30",
+      "source": "i-0b45ba5710n000001",
+      "target": "i-0jenkins00000005",
+      "type": "sg_ref",
+      "label": "tcp/22",
+      "attrs": {}
+    },
+    {
+      "id": "e-31",
+      "source": "i-0app1aaaaaaaaaa03",
+      "target": "db-prod-postgres",
+      "type": "sg_ref",
+      "label": "tcp/5432",
+      "attrs": {}
+    },
+    {
+      "id": "e-32",
+      "source": "i-0app2bbbbbbbbbb04",
+      "target": "db-prod-postgres",
+      "type": "sg_ref",
+      "label": "tcp/5432",
+      "attrs": {}
+    },
+    {
+      "id": "e-33",
+      "source": "i-0worker000000006",
+      "target": "db-prod-postgres",
+      "type": "sg_ref",
+      "label": "tcp/5432",
+      "attrs": {}
+    },
+    {
+      "id": "e-34",
+      "source": "eni-0lambda00000007",
+      "target": "db-prod-postgres",
+      "type": "sg_ref",
+      "label": "tcp/5432",
+      "attrs": {}
+    },
+    {
+      "id": "e-35",
+      "source": "i-0grafana00000010",
+      "target": "i-0app1aaaaaaaaaa03",
+      "type": "sg_ref",
+      "label": "tcp/9100",
+      "attrs": {}
+    },
+    {
+      "id": "e-36",
+      "source": "i-0grafana00000010",
+      "target": "i-0app2bbbbbbbbbb04",
+      "type": "sg_ref",
+      "label": "tcp/9100",
+      "attrs": {}
+    }
+  ],
+  "security_groups": {
+    "sg-0alb000000000001": {
+      "id": "sg-0alb000000000001",
+      "name": "prod-alb-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "Public ALB",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": "HTTPS"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "source": "::/0",
+          "source_type": "cidr6",
+          "description": "HTTPS v6"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 80,
+          "to_port": 80,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": "redirect"
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 8080,
+          "to_port": 8080,
+          "source": "sg-0app0000000000001",
+          "source_type": "sg",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188"
+      ]
+    },
+    "sg-0bastion00000001": {
+      "id": "sg-0bastion00000001",
+      "name": "bastion-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "Bastion SSH",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": "ssh - TEMP vendor access"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "source": "::/0",
+          "source_type": "cidr6",
+          "description": ""
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0b45ba5710n000001"
+      ]
+    },
+    "sg-0legacyweb000001": {
+      "id": "sg-0legacyweb000001",
+      "name": "legacy-web-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "legacy site",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 80,
+          "to_port": 80,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 8080,
+          "to_port": 8080,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": "admin console"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "source": "sg-0bastion00000001",
+          "source_type": "sg",
+          "description": ""
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0legacyweb0000002"
+      ]
+    },
+    "sg-0app0000000000001": {
+      "id": "sg-0app0000000000001",
+      "name": "prod-app-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "App tier",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 8080,
+          "to_port": 8080,
+          "source": "sg-0alb000000000001",
+          "source_type": "sg",
+          "description": "from ALB"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "source": "sg-0bastion00000001",
+          "source_type": "sg",
+          "description": ""
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 9100,
+          "to_port": 9100,
+          "source": "sg-0monitor00000001",
+          "source_type": "sg",
+          "description": "node exporter"
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0app1aaaaaaaaaa03",
+        "i-0app2bbbbbbbbbb04",
+        "i-0worker000000006"
+      ]
+    },
+    "sg-0jenkins000000001": {
+      "id": "sg-0jenkins000000001",
+      "name": "jenkins-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "CI",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 8080,
+          "to_port": 8080,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": "webhooks"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "source": "sg-0bastion00000001",
+          "source_type": "sg",
+          "description": ""
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0jenkins00000005"
+      ]
+    },
+    "sg-0lambda000000001": {
+      "id": "sg-0lambda000000001",
+      "name": "order-processor-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "Lambda ENI",
+      "inbound": [],
+      "outbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "source": "sg-0db000000000001",
+          "source_type": "sg",
+          "description": ""
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "source": "pl-68a54001",
+          "source_type": "prefix_list",
+          "description": "S3"
+        }
+      ],
+      "attached_to": [
+        "eni-0lambda00000007"
+      ]
+    },
+    "sg-0db000000000001": {
+      "id": "sg-0db000000000001",
+      "name": "prod-db-sg",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "Postgres",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "source": "10.0.0.0/16",
+          "source_type": "cidr4",
+          "description": "legacy - whole VPC"
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "source": "sg-0app0000000000001",
+          "source_type": "sg",
+          "description": ""
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "source": "sg-0lambda000000001",
+          "source_type": "sg",
+          "description": ""
+        }
+      ],
+      "outbound": [],
+      "attached_to": [
+        "db-prod-postgres",
+        "eni-0dbstandby00008"
+      ]
+    },
+    "sg-0prodefault00001": {
+      "id": "sg-0prodefault00001",
+      "name": "default",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "description": "default VPC security group",
+      "inbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "sg-0prodefault00001",
+          "source_type": "sg",
+          "description": ""
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": []
+    },
+    "sg-0shad0000000001": {
+      "id": "sg-0shad0000000001",
+      "name": "ad-dc-sg",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "description": "AD DS",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 389,
+          "to_port": 389,
+          "source": "10.0.0.0/8",
+          "source_type": "cidr4",
+          "description": ""
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 636,
+          "to_port": 636,
+          "source": "10.0.0.0/8",
+          "source_type": "cidr4",
+          "description": ""
+        },
+        {
+          "protocol": "udp",
+          "from_port": 53,
+          "to_port": 53,
+          "source": "10.0.0.0/8",
+          "source_type": "cidr4",
+          "description": ""
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 3389,
+          "to_port": 3389,
+          "source": "10.1.0.0/16",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0addc0000000009"
+      ]
+    },
+    "sg-0monitor00000001": {
+      "id": "sg-0monitor00000001",
+      "name": "monitoring-sg",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "description": "Grafana",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 3000,
+          "to_port": 3000,
+          "source": "10.0.0.0/8",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0grafana00000010"
+      ]
+    },
+    "sg-0vpn00000000001": {
+      "id": "sg-0vpn00000000001",
+      "name": "vpn-sg",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "description": "OpenVPN",
+      "inbound": [
+        {
+          "protocol": "udp",
+          "from_port": 1194,
+          "to_port": 1194,
+          "source": "203.0.113.0/24",
+          "source_type": "cidr4",
+          "description": "corp office"
+        }
+      ],
+      "outbound": [
+        {
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "source": "0.0.0.0/0",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "attached_to": [
+        "i-0vpnhub000000011"
+      ]
+    },
+    "sg-0shendpoint00001": {
+      "id": "sg-0shendpoint00001",
+      "name": "endpoint-sg",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "description": "Interface endpoints",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "source": "10.0.0.0/8",
+          "source_type": "cidr4",
+          "description": ""
+        }
+      ],
+      "outbound": [],
+      "attached_to": [
+        "vpce-0ssm9876543210fe"
+      ]
+    }
+  },
+  "nacls": {
+    "acl-0prod00default01": {
+      "id": "acl-0prod00default01",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "is_default": true,
+      "subnets": [
+        "subnet-0aa1pub0000000a1",
+        "subnet-0bb1pub0000000b1",
+        "subnet-0aa2app0000000a2",
+        "subnet-0bb2app0000000b2"
+      ],
+      "entries": [
+        {
+          "rule_number": 100,
+          "egress": false,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 101,
+          "egress": false,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "::/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 32767,
+          "egress": false,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "deny"
+        },
+        {
+          "rule_number": 100,
+          "egress": true,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 32767,
+          "egress": true,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "deny"
+        }
+      ]
+    },
+    "acl-0proddata000002": {
+      "id": "acl-0proddata000002",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "is_default": false,
+      "subnets": [
+        "subnet-0aa3dat0000000a3",
+        "subnet-0bb3dat0000000b3"
+      ],
+      "entries": [
+        {
+          "rule_number": 100,
+          "egress": false,
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "cidr": "10.0.10.0/23",
+          "action": "allow"
+        },
+        {
+          "rule_number": 110,
+          "egress": false,
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "cidr": "10.0.0.0/16",
+          "action": "allow"
+        },
+        {
+          "rule_number": 120,
+          "egress": false,
+          "protocol": "tcp",
+          "from_port": 1024,
+          "to_port": 65535,
+          "cidr": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 32767,
+          "egress": false,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "deny"
+        },
+        {
+          "rule_number": 100,
+          "egress": true,
+          "protocol": "tcp",
+          "from_port": 1024,
+          "to_port": 65535,
+          "cidr": "10.0.0.0/16",
+          "action": "allow"
+        },
+        {
+          "rule_number": 110,
+          "egress": true,
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "cidr": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 32767,
+          "egress": true,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "deny"
+        }
+      ]
+    },
+    "acl-0shared0default": {
+      "id": "acl-0shared0default",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "is_default": true,
+      "subnets": [
+        "subnet-0cc1shp0000000c1",
+        "subnet-0cc2shv0000000c2"
+      ],
+      "entries": [
+        {
+          "rule_number": 100,
+          "egress": false,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 32767,
+          "egress": false,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "deny"
+        },
+        {
+          "rule_number": 100,
+          "egress": true,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "rule_number": 32767,
+          "egress": true,
+          "protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr": "0.0.0.0/0",
+          "action": "deny"
+        }
+      ]
+    }
+  },
+  "route_tables": {
+    "rtb-0prodpublic00001": {
+      "id": "rtb-0prodpublic00001",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "main": false,
+      "subnets": [
+        "subnet-0aa1pub0000000a1",
+        "subnet-0bb1pub0000000b1"
+      ],
+      "routes": [
+        {
+          "destination": "10.0.0.0/16",
+          "target": "local",
+          "target_type": "local",
+          "state": "active"
+        },
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw-0d1e2f3a4b5c60001",
+          "target_type": "igw",
+          "state": "active"
+        },
+        {
+          "destination": "::/0",
+          "target": "igw-0d1e2f3a4b5c60001",
+          "target_type": "igw",
+          "state": "active"
+        },
+        {
+          "destination": "10.1.0.0/16",
+          "target": "pcx-0e1f2a3b4c5d60001",
+          "target_type": "pcx",
+          "state": "active"
+        },
+        {
+          "destination": "pl-68a54001",
+          "target": "vpce-0s3gw1234567890ab",
+          "target_type": "vpce",
+          "state": "active"
+        }
+      ]
+    },
+    "rtb-0prodprivate0002": {
+      "id": "rtb-0prodprivate0002",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "main": false,
+      "subnets": [
+        "subnet-0aa2app0000000a2",
+        "subnet-0bb2app0000000b2"
+      ],
+      "routes": [
+        {
+          "destination": "10.0.0.0/16",
+          "target": "local",
+          "target_type": "local",
+          "state": "active"
+        },
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-0123456789abcdef0",
+          "target_type": "nat",
+          "state": "active"
+        },
+        {
+          "destination": "10.1.0.0/16",
+          "target": "pcx-0e1f2a3b4c5d60001",
+          "target_type": "pcx",
+          "state": "active"
+        },
+        {
+          "destination": "pl-68a54001",
+          "target": "vpce-0s3gw1234567890ab",
+          "target_type": "vpce",
+          "state": "active"
+        }
+      ]
+    },
+    "rtb-0proddata000003": {
+      "id": "rtb-0proddata000003",
+      "vpc_id": "vpc-0a1b2c3d4e5f60001",
+      "main": true,
+      "subnets": [],
+      "routes": [
+        {
+          "destination": "10.0.0.0/16",
+          "target": "local",
+          "target_type": "local",
+          "state": "active"
+        },
+        {
+          "destination": "pl-68a54001",
+          "target": "vpce-0s3gw1234567890ab",
+          "target_type": "vpce",
+          "state": "active"
+        }
+      ]
+    },
+    "rtb-0sharedpub00004": {
+      "id": "rtb-0sharedpub00004",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "main": false,
+      "subnets": [
+        "subnet-0cc1shp0000000c1"
+      ],
+      "routes": [
+        {
+          "destination": "10.1.0.0/16",
+          "target": "local",
+          "target_type": "local",
+          "state": "active"
+        },
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw-0a9b8c7d6e5f40002",
+          "target_type": "igw",
+          "state": "active"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "pcx-0e1f2a3b4c5d60001",
+          "target_type": "pcx",
+          "state": "active"
+        }
+      ]
+    },
+    "rtb-0sharedmain0005": {
+      "id": "rtb-0sharedmain0005",
+      "vpc_id": "vpc-0f9e8d7c6b5a40002",
+      "main": true,
+      "subnets": [
+        "subnet-0cc2shv0000000c2"
+      ],
+      "routes": [
+        {
+          "destination": "10.1.0.0/16",
+          "target": "local",
+          "target_type": "local",
+          "state": "active"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "pcx-0e1f2a3b4c5d60001",
+          "target_type": "pcx",
+          "state": "active"
+        },
+        {
+          "destination": "192.168.0.0/16",
+          "target": "pcx-0e1f2a3b4c5d60001",
+          "target_type": "pcx",
+          "state": "blackhole"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "rule_id": "SG-OPEN-ADMIN",
+      "title": "SSH (22) open to the internet on bastion-1",
+      "severity": "critical",
+      "category": "exposure",
+      "resources": [
+        "sg-0bastion00000001",
+        "i-0b45ba5710n000001"
+      ],
+      "description": "bastion-sg allows inbound TCP 22 from 0.0.0.0/0 and ::/0, and bastion-1 has a public IP in a subnet routed to an internet gateway. Any host on the internet can attempt SSH authentication, making the instance a target for credential stuffing and exploitation of sshd vulnerabilities.",
+      "evidence": [
+        "sg-0bastion00000001 inbound tcp/22 from 0.0.0.0/0 (\"ssh - TEMP vendor access\")",
+        "sg-0bastion00000001 inbound tcp/22 from ::/0",
+        "i-0b45ba5710n000001 public IP 34.218.77.140",
+        "subnet-0aa1pub0000000a1 route 0.0.0.0/0 -> igw-0d1e2f3a4b5c60001",
+        "acl-0prod00default01 allows all inbound"
+      ],
+      "remediation": "Remove the 0.0.0.0/0 and ::/0 rules. Use SSM Session Manager (no inbound ports) or restrict tcp/22 to the corporate egress CIDR / VPN security group.",
+      "path": [
+        "internet",
+        "igw-0d1e2f3a4b5c60001",
+        "subnet-0aa1pub0000000a1",
+        "i-0b45ba5710n000001"
+      ],
+      "compliance": [
+        "CIS AWS 5.2",
+        "CIS AWS 5.3",
+        "NIST 800-53 SC-7",
+        "PCI DSS 1.3.1"
+      ]
+    },
+    {
+      "id": "F-002",
+      "rule_id": "RDS-PUBLIC-FLAG",
+      "title": "RDS instance flagged PubliclyAccessible",
+      "severity": "high",
+      "category": "data",
+      "resources": [
+        "db-prod-postgres"
+      ],
+      "description": "prod-postgres has PubliclyAccessible=true. It is currently unreachable because the data subnets have no internet route, but a single route-table change would expose the database endpoint directly.",
+      "evidence": [
+        "db-prod-postgres PubliclyAccessible=true",
+        "subnet-0aa3dat0000000a3 route table rtb-0proddata000003 has no 0.0.0.0/0 route"
+      ],
+      "remediation": "Modify the DB instance and set PubliclyAccessible=false.",
+      "compliance": [
+        "CIS AWS 2.3.3",
+        "AWS FSBP RDS.2"
+      ]
+    },
+    {
+      "id": "F-003",
+      "rule_id": "SG-OPEN-WEB-PLAINTEXT",
+      "title": "Legacy web server exposed on HTTP and admin port 8080",
+      "severity": "high",
+      "category": "exposure",
+      "resources": [
+        "sg-0legacyweb000001",
+        "i-0legacyweb0000002"
+      ],
+      "description": "legacy-web-1 is directly reachable from the internet on tcp/80 and tcp/8080 (admin console) via its public IP, bypassing the ALB, TLS and any WAF.",
+      "evidence": [
+        "sg-0legacyweb000001 inbound tcp/80 from 0.0.0.0/0",
+        "sg-0legacyweb000001 inbound tcp/8080 from 0.0.0.0/0 (\"admin console\")",
+        "i-0legacyweb0000002 public IP 52.12.201.33"
+      ],
+      "remediation": "Move the site behind prod-web-alb, remove the public IP, and restrict 8080 to the bastion or VPN security group.",
+      "path": [
+        "internet",
+        "igw-0d1e2f3a4b5c60001",
+        "subnet-0bb1pub0000000b1",
+        "i-0legacyweb0000002"
+      ],
+      "compliance": [
+        "CIS AWS 5.2",
+        "NIST 800-53 SC-8"
+      ]
+    },
+    {
+      "id": "F-004",
+      "rule_id": "SG-DB-BROAD-CIDR",
+      "title": "Database reachable from the entire VPC, including public subnets",
+      "severity": "high",
+      "category": "segmentation",
+      "resources": [
+        "sg-0db000000000001",
+        "db-prod-postgres",
+        "acl-0proddata000002"
+      ],
+      "description": "prod-db-sg allows tcp/5432 from 10.0.0.0/16 and the data NACL permits the same range. Any compromised host in a public subnet (e.g. bastion-1 or legacy-web-1) can connect to the production database.",
+      "evidence": [
+        "sg-0db000000000001 inbound tcp/5432 from 10.0.0.0/16 (\"legacy - whole VPC\")",
+        "acl-0proddata000002 rule 110 allow tcp/5432 from 10.0.0.0/16"
+      ],
+      "remediation": "Delete the CIDR rule; rely on the security-group references (prod-app-sg, order-processor-sg). Tighten NACL rule 110 to the app subnets.",
+      "path": [
+        "i-0b45ba5710n000001",
+        "subnet-0aa1pub0000000a1",
+        "subnet-0aa3dat0000000a3",
+        "db-prod-postgres"
+      ],
+      "compliance": [
+        "NIST 800-53 AC-4",
+        "PCI DSS 1.3.2"
+      ]
+    },
+    {
+      "id": "F-005",
+      "rule_id": "EC2-IMDSV1",
+      "title": "IMDSv1 enabled on internet-exposed instances",
+      "severity": "high",
+      "category": "hygiene",
+      "resources": [
+        "i-0b45ba5710n000001",
+        "i-0legacyweb0000002"
+      ],
+      "description": "Both internet-exposed instances accept IMDSv1 requests. An SSRF bug in an exposed service could be used to steal the instance role credentials.",
+      "evidence": [
+        "i-0b45ba5710n000001 MetadataOptions.HttpTokens=optional",
+        "i-0legacyweb0000002 MetadataOptions.HttpTokens=optional"
+      ],
+      "remediation": "Set HttpTokens=required (IMDSv2) on both instances and enforce via the ec2:MetadataHttpTokens condition key.",
+      "compliance": [
+        "AWS FSBP EC2.8"
+      ]
+    },
+    {
+      "id": "F-006",
+      "rule_id": "NACL-DEFAULT-ALLOW-ALL",
+      "title": "Default NACL allows all traffic on public and app subnets",
+      "severity": "medium",
+      "category": "segmentation",
+      "resources": [
+        "acl-0prod00default01"
+      ],
+      "description": "Four subnets use the default network ACL, which allows all inbound and outbound traffic from 0.0.0.0/0 and ::/0. NACLs provide no defense-in-depth for these subnets.",
+      "evidence": [
+        "acl-0prod00default01 rule 100 allow all from 0.0.0.0/0",
+        "acl-0prod00default01 rule 101 allow all from ::/0"
+      ],
+      "remediation": "Create dedicated NACLs for the public and app tiers that allow only required ports plus ephemeral return traffic.",
+      "compliance": [
+        "CIS AWS 5.1"
+      ]
+    },
+    {
+      "id": "F-007",
+      "rule_id": "VPC-FLOWLOGS-OFF",
+      "title": "VPC Flow Logs disabled on shared-services-vpc",
+      "severity": "medium",
+      "category": "logging",
+      "resources": [
+        "vpc-0f9e8d7c6b5a40002"
+      ],
+      "description": "No flow logs are configured for shared-services-vpc, which hosts the directory controller and the VPN hub. Network forensics and anomaly detection are not possible for this VPC.",
+      "evidence": [
+        "vpc-0f9e8d7c6b5a40002 has 0 flow log configurations"
+      ],
+      "remediation": "Enable VPC Flow Logs (ALL traffic) to CloudWatch Logs or S3 with at least 90-day retention.",
+      "compliance": [
+        "CIS AWS 3.7",
+        "NIST 800-53 AU-12"
+      ]
+    },
+    {
+      "id": "F-008",
+      "rule_id": "PCX-BROAD-ROUTE",
+      "title": "Peering routes span entire VPC CIDRs in both directions",
+      "severity": "medium",
+      "category": "segmentation",
+      "resources": [
+        "pcx-0e1f2a3b4c5d60001",
+        "rtb-0prodpublic00001",
+        "rtb-0prodprivate0002",
+        "rtb-0sharedmain0005"
+      ],
+      "description": "Routes to pcx-0e1f2a3b4c5d60001 cover the full 10.0.0.0/16 and 10.1.0.0/16 ranges, including public subnets. Combined with permissive security groups this enables lateral movement between environments.",
+      "evidence": [
+        "rtb-0prodpublic00001 10.1.0.0/16 -> pcx",
+        "rtb-0sharedmain0005 10.0.0.0/16 -> pcx"
+      ],
+      "remediation": "Restrict peering routes to the specific subnets that need connectivity (e.g. app subnets to 10.1.1.0/24).",
+      "path": [
+        "vpc-0a1b2c3d4e5f60001",
+        "pcx-0e1f2a3b4c5d60001",
+        "vpc-0f9e8d7c6b5a40002"
+      ],
+      "compliance": [
+        "NIST 800-53 SC-7(5)"
+      ]
+    },
+    {
+      "id": "F-009",
+      "rule_id": "SG-OPEN-NONSTD-LATENT",
+      "title": "Jenkins allows 0.0.0.0/0 on tcp/8080 (latent exposure)",
+      "severity": "medium",
+      "category": "exposure",
+      "resources": [
+        "sg-0jenkins000000001",
+        "i-0jenkins00000005"
+      ],
+      "description": "jenkins-sg allows tcp/8080 from anywhere. The instance has no public IP today, so it is not reachable, but the rule becomes an exposure as soon as the instance is fronted by a load balancer or gets an EIP.",
+      "evidence": [
+        "sg-0jenkins000000001 inbound tcp/8080 from 0.0.0.0/0",
+        "i-0jenkins00000005 has no public IP; subnet subnet-0aa2app0000000a2 is private"
+      ],
+      "remediation": "Restrict to the source CIDRs of the SCM provider's webhook ranges or a dedicated ALB security group.",
+      "compliance": [
+        "CIS AWS 5.2"
+      ]
+    },
+    {
+      "id": "F-010",
+      "rule_id": "ALB-NO-WAF",
+      "title": "Internet-facing ALB without WAF or access logs",
+      "severity": "medium",
+      "category": "logging",
+      "resources": [
+        "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188"
+      ],
+      "description": "prod-web-alb is internet-facing but has no AWS WAF web ACL associated and access logging is disabled.",
+      "evidence": [
+        "prod-web-alb waf=false",
+        "access_logs.s3.enabled=false"
+      ],
+      "remediation": "Associate an AWS WAF web ACL with managed rule groups and enable ALB access logs to S3.",
+      "compliance": [
+        "AWS FSBP ELB.5",
+        "AWS FSBP WAF.10"
+      ]
+    },
+    {
+      "id": "F-011",
+      "rule_id": "NAT-SINGLE-AZ",
+      "title": "Single NAT gateway serves both availability zones",
+      "severity": "low",
+      "category": "hygiene",
+      "resources": [
+        "nat-0123456789abcdef0",
+        "subnet-0bb2app0000000b2"
+      ],
+      "description": "prod-app-b in us-west-2b routes to a NAT gateway in us-west-2a. An AZ outage would remove egress for both app subnets and adds cross-AZ data charges.",
+      "evidence": [
+        "subnet-0bb2app0000000b2 0.0.0.0/0 -> nat-0123456789abcdef0 (us-west-2a)"
+      ],
+      "remediation": "Deploy one NAT gateway per AZ and route each private subnet to the NAT in its own AZ."
+    },
+    {
+      "id": "F-012",
+      "rule_id": "SG-DEFAULT-IN-USE",
+      "title": "Default security group has rules",
+      "severity": "low",
+      "category": "hygiene",
+      "resources": [
+        "sg-0prodefault00001"
+      ],
+      "description": "The default security group of prod-vpc still contains its default allow-all-from-self and all-outbound rules.",
+      "evidence": [
+        "sg-0prodefault00001 inbound all from self",
+        "sg-0prodefault00001 outbound all to 0.0.0.0/0"
+      ],
+      "remediation": "Remove all rules from the default security group so resources cannot accidentally use it.",
+      "compliance": [
+        "CIS AWS 5.4"
+      ]
+    },
+    {
+      "id": "F-013",
+      "rule_id": "VPCE-FULL-POLICY",
+      "title": "S3 gateway endpoint uses the full-access default policy",
+      "severity": "info",
+      "category": "data",
+      "resources": [
+        "vpce-0s3gw1234567890ab"
+      ],
+      "description": "The S3 gateway endpoint allows access to any bucket in any account. A restrictive endpoint policy helps prevent data exfiltration to attacker-owned buckets.",
+      "evidence": [
+        "vpce-0s3gw1234567890ab policy Statement Principal=* Action=* Resource=*"
+      ],
+      "remediation": "Restrict the endpoint policy to the organization's buckets with aws:ResourceOrgID.",
+      "compliance": [
+        "AWS Well-Architected SEC05"
+      ]
+    }
+  ],
+  "exposures": [
+    {
+      "resource": "i-0b45ba5710n000001",
+      "path": [
+        "internet",
+        "igw-0d1e2f3a4b5c60001",
+        "subnet-0aa1pub0000000a1",
+        "i-0b45ba5710n000001"
+      ],
+      "ports": [
+        "tcp/22"
+      ],
+      "via": "public_ip",
+      "entry": "34.218.77.140"
+    },
+    {
+      "resource": "i-0legacyweb0000002",
+      "path": [
+        "internet",
+        "igw-0d1e2f3a4b5c60001",
+        "subnet-0bb1pub0000000b1",
+        "i-0legacyweb0000002"
+      ],
+      "ports": [
+        "tcp/80",
+        "tcp/8080"
+      ],
+      "via": "public_ip",
+      "entry": "52.12.201.33"
+    },
+    {
+      "resource": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188",
+      "path": [
+        "internet",
+        "igw-0d1e2f3a4b5c60001",
+        "subnet-0aa1pub0000000a1",
+        "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/prod-web-alb/50dc6c495c0c9188"
+      ],
+      "ports": [
+        "tcp/80",
+        "tcp/443"
+      ],
+      "via": "load_balancer",
+      "entry": "prod-web-alb-1203345.us-west-2.elb.amazonaws.com"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+vpclens-report.html
+*.snapshot.json
+docs/screens-dev/
+bench/routing/node_modules/
+bench/routing/out-*
+bench/routing/*.json
+bench/routing/*.html
+
+# private / OS
+notes/
+.DS_Store
