@@ -155,11 +155,11 @@ multi-account (assume-role), Terraform plan input (find exposure before deploy),
 ## Why I built this
 
 <!-- DRAFT written for you — rewrite in your own words before publishing. -->
-Studying for AWS and Security+ certifications, I kept seeing the same gap. Diagram tools show what the
-network *looks like*. Checklist scanners flag every `0.0.0.0/0` rule, whether or not anything can reach
-it. And CloudMapper, the open-source tool that used to draw these maps, no longer supports that feature.
-I wanted a tool that answers the question an attacker actually asks, shows its reasoning, and is honest
-when it can't tell.
+In my pursuit of becoming cloud/security/IT professional, I decided to undertake a project that combined
+many of the skills that I'd recently acquired; via AWS and CompTIA certs. Along with my desire to 
+visualize complex digital networks into neat, subway-like graphics ("just like those satisfying, 
+breadboard wiring videos"), I ultimately decided that a VPC visualization tool, with specialized elements
+of security baked in, would be a fun and interesting tool that I could even use in my career.
 
 ## Development
 
