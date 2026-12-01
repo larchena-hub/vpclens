@@ -154,8 +154,8 @@ multi-account (assume-role), Terraform plan input (find exposure before deploy),
 
 ## Why I built this
 
-In my pursuit of becoming cloud/security/IT professional, I decided to undertake a project that combined
-many of the skills that I'd recently acquired; via AWS and CompTIA certs. Along with my desire to 
+In my pursuit of becoming a cloud/security/IT professional, I decided to undertake a project that combined
+many of the skills that I'd recently acquired, via AWS and CompTIA certs. Along with my desire to 
 visualize complex digital networks into neat, subway-like graphics ("just like those satisfying, 
 breadboard wiring videos"), I ultimately decided that a VPC visualization tool, with specialized elements
 of security baked in, would be a fun and interesting tool that I could even use in my career.
