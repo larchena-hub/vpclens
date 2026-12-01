@@ -130,3 +130,33 @@ def test_collect_expands_customer_prefix_list(aws):
     rep = analyze(snap)
     crit = [f for f in rep["findings"] if f["rule_id"] == "EXPOSED-ADMIN" and f["primary_label"] == "pl-box"]
     assert crit and crit[0]["severity"] == "critical"
+
+
+def test_collect_never_stores_lambda_environment(aws):
+    """list_functions returns environment variables (often secrets); the snapshot must not keep them."""
+    import io
+    import json
+    import zipfile
+
+    from vpclens.collect import Collector
+
+    ec2 = aws.client("ec2")
+    vpc = ec2.create_vpc(CidrBlock="10.2.0.0/16")["Vpc"]["VpcId"]
+    sub = ec2.create_subnet(VpcId=vpc, CidrBlock="10.2.1.0/24")["Subnet"]["SubnetId"]
+    sg = ec2.create_security_group(GroupName="fn", Description="x", VpcId=vpc)["GroupId"]
+    role = aws.client("iam").create_role(
+        RoleName="fn-role", AssumeRolePolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": []}))
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("app.py", "def handler(e, c): return 1\n")
+    aws.client("lambda").create_function(
+        FunctionName="worker", Runtime="python3.12", Role=role["Role"]["Arn"], Handler="app.handler",
+        Code={"ZipFile": buf.getvalue()}, VpcConfig={"SubnetIds": [sub], "SecurityGroupIds": [sg]},
+        Environment={"Variables": {"DB_PASSWORD": "CANARY-secret-value"}})
+
+    snap = Collector(aws, "us-east-1").collect()
+    fns = snap["lambda"]["functions"]
+    assert [f["FunctionName"] for f in fns] == ["worker"]
+    assert fns[0]["VpcConfig"]["SubnetIds"] == [sub]
+    assert "Environment" not in fns[0]
+    assert "CANARY" not in json.dumps(snap)

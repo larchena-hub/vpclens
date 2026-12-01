@@ -52,6 +52,9 @@ def _json_default(o):
     return str(o)
 
 
+_LAMBDA_FIELDS = ("FunctionName", "FunctionArn", "Runtime", "Role", "VpcConfig", "PackageType", "Architectures")
+
+
 def _paginate(client, method: str, key: str, **kw) -> list:
     if client.can_paginate(method):
         out = []
@@ -157,7 +160,11 @@ class Collector:
         self.log("  lambda.list_functions")
         lam = self._client("lambda")
         fns = self._safe("lambda", "list_functions", lambda: _paginate(lam, "list_functions", "Functions"), [])
-        snap["lambda"]["functions"] = [f for f in fns if f.get("VpcConfig", {}).get("VpcId")]
+        # Keep only what the analysis uses. list_functions also returns each function's environment
+        # variables, which often hold secrets; they must never reach a snapshot (snapshots get shared,
+        # attached to tickets and uploaded as CI artifacts).
+        snap["lambda"]["functions"] = [{k: f[k] for k in _LAMBDA_FIELDS if k in f}
+                                       for f in fns if f.get("VpcConfig", {}).get("VpcId")]
 
         snap["meta"] = {
             "account_id": account, "region": self.region, "source": "live",

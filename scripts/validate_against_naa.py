@@ -171,7 +171,7 @@ def compare(lens: dict[str, set[str]], naa: dict[str, set[str]], report: dict) -
 def to_markdown(rows: list[dict], meta: dict) -> str:
     agree = sum(r["verdict"] == "agree" for r in rows)
     unverified = sum(r["verdict"].startswith("reachable") for r in rows)
-    lines = [f"# VPC Lens vs AWS Network Access Analyzer — {meta.get('account_id')} / {meta.get('region')}", "",
+    lines = [f"# VPC Lens vs AWS Network Access Analyzer — {meta.get('region')}", "",
              f"Collected {meta.get('collected_at')}. {agree}/{len(rows)} internet-reachable resources agree"
              + (f"; {unverified} reachable in both but NAA gave no port detail" if unverified else "") + ".", "",
              "| Resource | VPC Lens ports | NAA ports | Verdict |", "|---|---|---|---|"]
@@ -180,7 +180,10 @@ def to_markdown(rows: list[dict], meta: dict) -> str:
                      f"{r['verdict']} |")
     lines += ["", "Disagreements are not automatically VPC Lens bugs: see docs/DESIGN.md (approximations) and "
               "check the specific path in the NAA console before concluding."]
-    return "\n".join(lines) + "\n"
+    md = "\n".join(lines) + "\n"
+    # RESULTS.md is meant to be committed: keep the account ID out of it (labels can be ARNs)
+    acct = str(meta.get("account_id") or "")
+    return md.replace(acct, "<account-id>") if acct else md
 
 
 def main(argv=None) -> int:
