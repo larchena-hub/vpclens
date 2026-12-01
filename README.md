@@ -154,7 +154,6 @@ multi-account (assume-role), Terraform plan input (find exposure before deploy),
 
 ## Why I built this
 
-<!-- DRAFT written for you — rewrite in your own words before publishing. -->
 In my pursuit of becoming cloud/security/IT professional, I decided to undertake a project that combined
 many of the skills that I'd recently acquired; via AWS and CompTIA certs. Along with my desire to 
 visualize complex digital networks into neat, subway-like graphics ("just like those satisfying, 
