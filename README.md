@@ -173,6 +173,7 @@ The report data contract is in [`docs/CONTRACT.md`](docs/CONTRACT.md). Changes a
 
 ---
 Built by **Luca Archenault** · MIT licensed · Third-party: Cytoscape.js (MIT), vendored in `vpclens/viewer/vendor/`;
-libavoid-js (LGPL-2.1+, unmodified, for map routing); Atkinson Hyperlegible Next and Mono (SIL OFL 1.1) and AWS Architecture Icons (CC BY-ND 2.0, unmodified), in
+libavoid-js (LGPL-2.1+, for map routing; WebAssembly unmodified, two lines of JS glue patched, see
+[`docs/ROUTING.md`](docs/ROUTING.md#licence)); Atkinson Hyperlegible Next and Mono (SIL OFL 1.1) and AWS Architecture Icons (CC BY-ND 2.0, unmodified), in
 `vpclens/viewer/assets/`. AWS Architecture Icons © Amazon.com, Inc. or its affiliates. VPC Lens is not affiliated
 with or endorsed by AWS.
