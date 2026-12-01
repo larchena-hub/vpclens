@@ -1,5 +1,7 @@
 # Example: scheduled VPC Lens scan in GitHub Actions with OIDC (no long-lived keys),
 # SARIF upload to code scanning, and a report artifact.
+# Run this in a PRIVATE repository. The report and snapshot are a map of your account's exposures, and
+# workflow artifacts on a public repository can be downloaded by anyone.
 # Prereq: an IAM role trusting GitHub's OIDC provider for this repo, with docs/iam-policy.json attached.
 name: vpclens-scan
 on:
@@ -33,4 +35,4 @@ jobs:
         with: { sarif_file: vpclens.sarif }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
-        with: { name: vpclens-report, path: "report.html\nsnapshot.json" }
+        with: { name: vpclens-report, path: "report.html\nsnapshot.json", retention-days: 14 }

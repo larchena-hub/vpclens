@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — secret hygiene
+
+- **Snapshots no longer store Lambda environment variables.** `list_functions` returns them, and they often hold
+  secrets; the collector now keeps only the fields the analysis uses. Regression test with a moto canary.
+- **`validate_against_naa.py` keeps the account ID out of `RESULTS.md`** (heading and ARN labels), since that
+  file is meant to be committed.
+- **`.gitignore` covers real-scan output and Terraform state:** `report.html`, `snap.json`, `snapshot.json`,
+  SARIF, `*.tfstate`, `.terraform/`, `.env`.
+- The GitHub Action example now says to run it in a private repository and limits artifact retention.
+
 ## Unreleased — chip-trace map layout and routing
 
 The map is now placed and wired like a circuit board ([docs/ROUTING.md](docs/ROUTING.md)).

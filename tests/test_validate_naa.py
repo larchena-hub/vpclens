@@ -50,6 +50,19 @@ def test_disagreements_are_reported(demo):
     assert md.startswith("# VPC Lens vs AWS Network Access Analyzer") and "| web-1 |" in md
 
 
+def test_results_markdown_omits_account_id(demo):
+    """RESULTS.md gets committed, so the account ID must not appear in it (not even inside ARN labels)."""
+    report = analyze(demo)
+    acct = report["meta"]["account_id"]
+    assert acct
+    owners = naa.eni_owner_map(demo)
+    rows = naa.compare(naa.lens_exposures(report), naa.naa_exposures([], owners), report)
+    rows.append({"resource": "x", "label": f"arn:aws:lambda:us-west-2:{acct}:function:f", "vpclens": ["tcp/22"],
+                 "naa": [], "verdict": "VPC Lens only"})
+    md = naa.to_markdown(rows, report["meta"])
+    assert acct not in md and "<account-id>" in md
+
+
 def test_naa_without_port_detail_is_unverified_not_agree(demo):
     report = analyze(demo)
     owners = naa.eni_owner_map(demo)

@@ -3,6 +3,29 @@ __pycache__/
 .pytest_cache/
 vpclens-report.html
 *.snapshot.json
+
+# scan output from real accounts: a map of exposures, never commit it
+# (examples/ holds the fictional demo files, which are tracked)
+/report.html
+/snap.json
+/snapshot.json
+/*.sarif
+/out.html
+*.report.html
+
+# Terraform lab state: contains the account ID, IPs and resource IDs
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!examples/**/*.example.tfvars
+crash.log
+
+# credentials that should never be in a repo
+.env
+.env.*
+.aws/
 docs/screens-dev/
 bench/routing/node_modules/
 bench/routing/out-*
