@@ -15,7 +15,7 @@ from typing import Callable, Iterable
 
 from .model import Inventory, subnet_is_public
 from .netutil import PortSet, contains, fmt_rule_ports, is_any, is_internet_source, net
-from .reachability import Reachability, nacl_allowed
+from .reachability import Reachability, nacl_allowed, nacl_decision
 
 SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"]
 
@@ -72,6 +72,15 @@ class Finding:
     id: str = ""
     primary_resource: str | None = None
     primary_label: str | None = None
+
+    def __post_init__(self):
+        # helpers may return a block of lines for one fix; flatten and de-duplicate
+        out = []
+        for c in self.fix_commands:
+            for line in ([c] if isinstance(c, str) else c):
+                if line not in out:
+                    out.append(line)
+        self.fix_commands = out
 
     @property
     def fingerprint(self) -> str:
@@ -135,18 +144,72 @@ def _region(ctx: Ctx) -> str:
     return f" --region {r}" if r else ""
 
 
-def _revoke(ctx: Ctx, sid: str, r) -> str:
-    """AWS CLI to remove exactly one SG ingress rule (shorthand syntax)."""
+# Fix commands use double quotes and no shell substitution, so the same line runs in bash, zsh,
+# PowerShell and Windows Command Prompt (single quotes and $(...) don't work in cmd.exe).
+
+def _perm(r) -> str:
+    """AWS CLI shorthand for one SG rule (either direction): IpProtocol, ports and exactly one source."""
     proto = {"all": "-1"}.get(r.protocol, r.protocol)
     ports = "" if proto in ("-1", "icmp", "icmpv6") or r.from_port is None else \
         f",FromPort={r.from_port},ToPort={r.to_port}"
-    rng = (f"Ipv6Ranges=[{{CidrIpv6={r.source}}}]" if r.source_type == "cidr6"
-           else f"IpRanges=[{{CidrIp={r.source}}}]")
     if r.via_prefix_list:
-        return (f"# {r.source} comes from prefix list {r.via_prefix_list}: remove that entry with "
-                f"aws ec2 modify-managed-prefix-list --remove-entries Cidr={r.source} ...")
-    return (f"aws ec2 revoke-security-group-ingress --group-id {sid} "
-            f"--ip-permissions 'IpProtocol={proto}{ports},{rng}'{_region(ctx)}")
+        src = f"PrefixListIds=[{{PrefixListId={_pl_id(r.via_prefix_list)}}}]"
+    elif r.source_type == "cidr6":
+        src = f"Ipv6Ranges=[{{CidrIpv6={r.source}}}]"
+    elif r.source_type == "sg":
+        src = f"UserIdGroupPairs=[{{GroupId={r.source}}}]"
+    elif r.source_type == "prefix_list":
+        src = f"PrefixListIds=[{{PrefixListId={r.source}}}]"
+    else:
+        src = f"IpRanges=[{{CidrIp={r.source}}}]"
+    return f"IpProtocol={proto}{ports},{src}"
+
+
+def _pl_id(label: str) -> str:
+    """'partner-ranges (pl-0abc)' -> 'pl-0abc'."""
+    return label.rsplit("(", 1)[-1].rstrip(")") if "(" in label else label
+
+
+def _pl_users(ctx: Ctx, pl_id: str) -> list[str]:
+    """Names of security groups and route tables that reference a managed prefix list."""
+    ec2 = ctx.inv.raw.get("ec2", {})
+    out = []
+    for g in ec2.get("security_groups", []):
+        perms = g.get("IpPermissions", []) + g.get("IpPermissionsEgress", [])
+        if any(p2.get("PrefixListId") == pl_id for p in perms for p2 in p.get("PrefixListIds", [])):
+            out.append(_name(ctx, g["GroupId"]))
+    for rt in ec2.get("route_tables", []):
+        if any(r.get("DestinationPrefixListId") == pl_id for r in rt.get("Routes", [])):
+            out.append(_name(ctx, rt["RouteTableId"]))
+    return out
+
+
+def _revoke(ctx: Ctx, sid: str, r) -> str | list[str]:
+    """AWS CLI to remove exactly one SG ingress rule. A CIDR that came from a customer-managed prefix list
+    is fixed in the list itself (keeps the list's legitimate ranges), with its blast radius spelled out."""
+    if not r.via_prefix_list:
+        return (f"aws ec2 revoke-security-group-ingress --group-id {sid} "
+                f"--ip-permissions \"{_perm(r)}\"{_region(ctx)}")
+    pl = _pl_id(r.via_prefix_list)
+    raw = next((x for x in ctx.inv.raw.get("ec2", {}).get("managed_prefix_lists", [])
+                if x.get("PrefixListId") == pl), {})
+    users = [u for u in _pl_users(ctx, pl) if u != _name(ctx, sid)]
+    version = raw.get("Version")
+    lines = [f"# {r.source} comes from prefix list {r.via_prefix_list}. Remove that entry from the list:"]
+    if users:
+        lines.append(f"# ⚠ The list is also used by {', '.join(users[:4])}{'…' if len(users) > 4 else ''}: "
+                     "the change applies there too.")
+    if version is not None:
+        lines.append(f"# version {version} at scan time; if the command fails with a version mismatch, get the current "
+                     f"one with: aws ec2 describe-managed-prefix-lists --prefix-list-ids {pl} "
+                     f"--query \"PrefixLists[0].Version\"{_region(ctx)}")
+    lines.append(f"aws ec2 modify-managed-prefix-list --prefix-list-id {pl} "
+                 f"--current-version {version if version is not None else 'VERSION'} "
+                 f"--remove-entries Cidr={r.source}{_region(ctx)}")
+    lines.append("# or stop this group using the list on this port (drops every range in the list from the rule):")
+    lines.append(f"# aws ec2 revoke-security-group-ingress --group-id {sid} "
+                 f"--ip-permissions \"{_perm(r)}\"{_region(ctx)}")
+    return lines
 
 
 def _impact(ctx: Ctx, sids: list[str]) -> list[str]:
@@ -367,7 +430,10 @@ def imdsv1(ctx: Ctx):
                 "Set HttpTokens=required (aws ec2 modify-instance-metadata-options --http-tokens required) and "
                 "enforce it account-wide with the ec2:MetadataHttpTokens condition or the IMDS default setting.",
                 [], ["AWS FSBP EC2.8", "CIS AWS 5.6"],
-                [f"aws ec2 modify-instance-metadata-options --instance-id {w.id} --http-tokens required "
+                [f"# ⚠ Software on {w.label or w.id} that still uses IMDSv1 (old AWS SDKs/CLI, custom scripts) will lose "
+                 "access to instance metadata and role credentials. Check the instance's MetadataNoToken CloudWatch "
+                 "metric is 0 first.",
+                 f"aws ec2 modify-instance-metadata-options --instance-id {w.id} --http-tokens required "
                  f"--http-endpoint enabled{_region(ctx)}"],
                 primary_resource=w.id, primary_label=w.label)
 
@@ -452,12 +518,10 @@ def sg_default(ctx: Ctx):
                  f"{', '.join(_name(ctx, u) for u in [a for a in g.attached_to if a != '(eni)'][:4]) or 'network interfaces'}"
                  " — revoking its rules would cut their traffic. Move them to purpose-built security groups first "
                  "(see SG-DEFAULT-IN-USE), then empty it."] if g.attached_to else
-                ([f"aws ec2 revoke-security-group-ingress --group-id {g.id} --ip-permissions \"$(aws ec2 "
-                  f"describe-security-groups --group-ids {g.id} --query 'SecurityGroups[0].IpPermissions'"
-                  f"{_region(ctx)})\"{_region(ctx)}"] if g.inbound else [])
-                + ([f"aws ec2 revoke-security-group-egress --group-id {g.id} --ip-permissions \"$(aws ec2 "
-                    f"describe-security-groups --group-ids {g.id} --query 'SecurityGroups[0].IpPermissionsEgress'"
-                    f"{_region(ctx)})\"{_region(ctx)}"] if g.outbound else []),
+                ([f"aws ec2 revoke-security-group-ingress --group-id {g.id} --ip-permissions \"{_perm(r)}\"{_region(ctx)}"
+                  for r in g.inbound]
+                 + [f"aws ec2 revoke-security-group-egress --group-id {g.id} --ip-permissions \"{_perm(r)}\"{_region(ctx)}"
+                    for r in g.outbound]),
                 primary_resource=g.id, primary_label=f"default SG ({_name(ctx, g.vpc_id)})")
 
 
@@ -498,6 +562,28 @@ def sg_unused(ctx: Ctx):
 
 
 # =========================================================================== NACL / routing
+def _nacl_deny_cmds(ctx: Ctx, n, open_ports: list[str], probes: dict[str, str]) -> list[str]:
+    """Deny entries numbered just ahead of the entry that currently admits each port, in numbers that are
+    free, so the deny is evaluated first and doesn't collide with an existing entry."""
+    used = {e.rule_number for e in n.entries if not e.egress}
+    out = [f"# ⚠ Applies to every host in {len(n.subnets)} subnet(s), for all traffic on these ports from the "
+           "internet. Rule numbers are chosen to sit just before the entry that currently allows each port."]
+    for p in open_ports:
+        port, fam = int(p.split("(")[1].split(")")[0]), p.split(" from ")[1]
+        _, entry = nacl_decision(n, probes[fam], False, "tcp", port)
+        limit = entry.rule_number if entry else 32767
+        num = next((k for k in range(limit - 1, 0, -1) if k not in used), None)
+        if num is None:
+            out.append(f"# No free rule number below {limit} for {p}: renumber the NACL's entries first.")
+            continue
+        used.add(num)
+        out.append(f"aws ec2 create-network-acl-entry --network-acl-id {n.id} --ingress --rule-number {num} "
+                   f"--protocol tcp --port-range From={port},To={port} "
+                   f"--{'ipv6-cidr-block ::/0' if fam == '::/0' else 'cidr-block 0.0.0.0/0'} "
+                   f"--rule-action deny{_region(ctx)}")
+    return out
+
+
 @rule("NACL-ADMIN-INGRESS")
 def nacl_admin(ctx: Ctx):
     """CIS 5.1 — evaluated in rule order for a representative internet address per IP family.
@@ -537,13 +623,7 @@ def nacl_admin(ctx: Ctx):
             "Add explicit deny (or narrowly scoped allow) entries for 22/3389 ahead of the allow-all rule for both "
             "0.0.0.0/0 and ::/0.", [],
             ["CIS AWS 5.1"] if any("0.0.0.0/0" in p for p in open_ports) else [],
-            [f"# ⚠ Applies to every host in {len(n.subnets)} subnet(s); pick rule numbers below your allow-all rule "
-             "that are not already used."]
-            + [f"aws ec2 create-network-acl-entry --network-acl-id {n.id} --ingress --rule-number {num} "
-             f"--protocol tcp --port-range From={port},To={port} --{'ipv6-cidr-block ::/0' if fam == '::/0' else 'cidr-block 0.0.0.0/0'} "
-             f"--rule-action deny{_region(ctx)}"
-             for num, (port, fam) in enumerate(
-                 [(int(p.split('(')[1].split(')')[0]), p.split(' from ')[1]) for p in open_ports], start=10)],
+            _nacl_deny_cmds(ctx, n, open_ports, probes),
             primary_resource=n.id, primary_label=label)
     if private_only:
         yield Finding(
@@ -632,7 +712,9 @@ def flow_logs(ctx: Ctx):
             ["no ACTIVE flow log with ResourceId = " + v.id],
             "Enable VPC flow logs (at least REJECT, ideally ALL) to CloudWatch Logs or S3.", [],
             ["CIS AWS 3.7", "AWS FSBP EC2.6"],
-            [f"aws ec2 create-flow-logs --resource-type VPC --resource-ids {v.id} --traffic-type ALL "
+            ["# Replace YOUR-FLOW-LOG-BUCKET with an existing S3 bucket (create one with: aws s3 mb s3://NAME). "
+             "Logs are billed per GB.",
+             f"aws ec2 create-flow-logs --resource-type VPC --resource-ids {v.id} --traffic-type ALL "
              f"--log-destination-type s3 --log-destination arn:aws:s3:::YOUR-FLOW-LOG-BUCKET{_region(ctx)}"],
             primary_resource=v.id, primary_label=v.name)
 

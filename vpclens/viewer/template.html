@@ -733,6 +733,25 @@ ol.allowby .d{font:12px/17px var(--mono);color:var(--ink-2)}
   .tile.exposed .k{color:var(--ink)}
 }
 .sr:hover .dim,.sr.active .dim,.sr:hover .s,.sr.active .s,.f-item:hover .rule,.f-item:hover .f-meta,.x-item:hover .dim{color:var(--ink-2)}
+/* verdict: grade block, why, severity counts, exposure, scope: each group labelled and separated */
+.vlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin:0 0 4px}
+.vlabel span{font-weight:600;color:var(--ink-2)}
+.sevlist .vlabel{padding:0 4px}
+.tlabel{grid-column:1/-1;font-size:12px;color:var(--ink-3);margin:10px 0 -2px}
+@media (max-height:1100px){
+  .compact-strip{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:2px}
+  .compact-strip .cscore{display:flex;align-items:center;gap:12px;align-self:flex-start;text-align:left;color:var(--ink)}
+  .compact-strip .cscore .n{font:700 36px/36px var(--sans)}
+  .compact-strip .cscore .g{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink-2)}
+  .compact-strip .cscore .g b{font:600 14px var(--sans);color:var(--ink)}
+  .compact-strip .creason{margin:0;font-size:12px;line-height:16px;color:var(--ink-2)}
+  .compact-strip .cfind{border-top:1px solid var(--hairline);padding-top:8px}
+  .compact-strip .csev{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .tiles .tlabel{margin:4px 0 -2px;padding-top:8px;border-top:1px solid var(--hairline)}
+  .tiles .tile.mini{border-top:0}
+  .tiles{justify-content:stretch}
+  .tiles .tile.exposed{justify-self:stretch}
+}
 @media print{ #printDoc .pf{border-left:1px solid #ddd} #printDoc .pwarn{border:3px double #1b1f24;color:#1b1f24} }
 </style>
 </head>
@@ -1298,18 +1317,24 @@ function renderPosture() {
   var sc = M.summary.score;
   var g = $("gauge");
   // Verdict block: the grade letter is the headline (ink, never coloured); the score sits beside it
-  g.innerHTML = '<span class="vg' + (M.status === "partial" ? " partial" : "") + '">' + esc(gradeText()) + '</span><span class="vs">' + (sc == null ? (M.status === "failed" ? "No grade: the scan failed" : "No score") : esc(scoreText()) + " / 100") +
+  g.innerHTML = '<span class="vg' + (M.status === "partial" ? " partial" : "") + '">' + esc(gradeText()) + '</span><span class="vs">' + (sc == null ? (M.status === "failed" ? "No grade: the scan failed" : "No score") : "Score " + esc(scoreText()) + " / 100") +
     (M.status === "partial" ? "<br>Partial scan" : "") + "</span>";
   g.setAttribute("aria-describedby", "scoreDesc");
   var fbs = M.summary.findings_by_severity, total = SEVS.reduce(function (a, s) { return a + (fbs[s] || 0); }, 0);
-  $("sevlist").innerHTML = SEVS.map(function (s) { return sevRowHtml(s, fbs[s] || 0); }).join("");
-  $("compactStrip").innerHTML = '<button class="cscore" type="button" data-grade-btn aria-describedby="scoreDesc"><span class="n">' + esc(gradeText()) + '</span><span class="g">' + esc(scoreText()) + (M.status === "partial" ? " · partial" : "") + '</span></button><div class="csev">' +
-    SEVS.map(function (s) { return sevRowHtml(s, fbs[s] || 0, true); }).join("") + "</div>";
+  $("sevlist").innerHTML = '<div class="vlabel">Findings by severity <span>' + total + "</span></div>" + SEVS.map(function (s) { return sevRowHtml(s, fbs[s] || 0); }).join("");
+  var reason = M.summary.grade_reason || "";
+  $("compactStrip").innerHTML =
+    '<button class="cscore" type="button" data-grade-btn aria-describedby="scoreDesc"><span class="n">' + esc(gradeText()) + '</span><span class="g"><b>Grade</b><span>' +
+      (M.summary.score == null ? (M.status === "failed" ? "No grade: the scan failed" : "No score") : "Score " + esc(scoreText()) + " / 100") + (M.status === "partial" ? " · partial scan" : "") + "</span></span></button>" +
+    (reason ? '<p class="creason">' + esc(reason) + "</p>" : "") +
+    '<div class="cfind"><div class="vlabel">Findings by severity <span>' + total + '</span></div><div class="csev">' +
+    SEVS.map(function (s) { return sevRowHtml(s, fbs[s] || 0, true); }).join("") + "</div></div>";
   $("sevbar").innerHTML = total ? SEVS.filter(function (s) { return fbs[s]; }).map(function (s) { return '<span style="flex:' + fbs[s] + ";background:" + SEV_C[s] + '"></span>'; }).join("") : '<span style="flex:1;background:var(--paper-3)"></span>';
   var S = M.summary, ex = S.internet_exposed || 0, failed = M.status === "failed";
   $("tiles").innerHTML =
     '<div class="tile exposed' + (failed ? " failed" : ex ? "" : " none") + '" id="tileExposed"' + (ex ? ' role="button" tabindex="0" aria-label="' + ex + ' exposed to the internet — show attack surface"' : "") + '><div class="v">' + (failed ? "—" : ex) + '</div><div class="k">' +
       (failed ? "No data collected" : ex ? 'exposed to the internet' : "No resources reachable from the internet") + '</div><div class="go" aria-hidden="true">Attack surface <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div></div>' +
+    '<div class="tlabel">Scanned</div>' +
     '<div class="tile mini"><div class="v">' + S.vpcs + '</div><div class="k">VPCs</div></div>' +
     '<div class="tile mini"><div class="v">' + S.subnets + '</div><div class="k">Subnets</div></div>' +
     '<div class="tile mini"><div class="v">' + S.resources + '</div><div class="k">Resources</div></div>';
@@ -1860,20 +1885,75 @@ function routeExtraEdges(list) {
   var need = list.filter(function (e) { return !EXTRA_ROUTES[e.id]; });
   if (need.length) { var r = DRAFT.routeExtra(need); Object.keys(r).forEach(function (id) { EXTRA_ROUTES[id] = r[id]; }); }
 }
-/* the trace an attack-path hop should follow: an existing edge between the two, else routed on demand */
-function hopRoute(a, b) {
-  if (!DRAFT) return null;
+/* the trace an attack-path hop should follow. Attack paths skip containers (internet gateway -> instance, not
+   gateway -> subnet -> instance), but the map draws the gateway's route to the *subnet*. So: an edge between the
+   two if there is one; else the drawn edge to the target's container, extended by a short leg inside it; else
+   routed on demand. Without the middle case the highlight ran in its own lane beside the line it stands for. */
+function edgeTrace(a, b) {
   var ids = Object.keys(DRAFT.routes);
   for (var i = 0; i < ids.length; i++) {
     var e = M.edgeById && M.edgeById[ids[i]] || cy.getElementById(ids[i]).data();
     if (!e) continue;
     var tr = BRIDGED[ids[i]] || DRAFT.routes[ids[i]];
-    if (e.source === a && e.target === b) return tr;
+    if (!tr || tr.length < 2) continue;
+    if (e.source === a && e.target === b) return tr.slice();
     if (e.source === b && e.target === a) return tr.slice().reverse();
   }
+  return null;
+}
+function freshRoute(a, b) {
   var key = "hop:" + a + ">" + b;
-  if (!EXTRA_ROUTES[key]) { var r = DRAFT.routeExtra([{ id: key, source: a, target: b, type: "hop" }]); EXTRA_ROUTES[key] = r[key] || null; }
+  if (!(key in EXTRA_ROUTES)) {
+    var r = null; try { r = DRAFT.routeExtra([{ id: key, source: a, target: b, type: "hop" }])[key]; } catch (err) { r = null; }
+    EXTRA_ROUTES[key] = r || null;
+  }
   return EXTRA_ROUTES[key];
+}
+function containersOf(id) { var o = [], n = M.byId[id]; while (n && n.parent) { o.push(n.parent); n = M.byId[n.parent]; } return o; }
+function inRect(p, r) { return p.x > r.x1 + 0.5 && p.x < r.x2 - 0.5 && p.y > r.y1 + 0.5 && p.y < r.y2 - 0.5; }
+/* the part of an orthogonal polyline from where it first enters rect r (entry point on the border first) */
+function insidePart(pts, r) {
+  for (var i = 0; i < pts.length - 1; i++) {
+    if (inRect(pts[i], r) || !inRect(pts[i + 1], r)) continue;
+    var A = pts[i], B = pts[i + 1], P;
+    if (A.x === B.x) P = { x: A.x, y: A.y < B.y ? r.y1 : r.y2 };
+    else P = { x: A.x < B.x ? r.x1 : r.x2, y: A.y };
+    return [P].concat(pts.slice(i + 1));
+  }
+  return null;
+}
+/* outer trace ending on the border of r at E, then inner path starting on the border at P: join them inside r */
+function joinAtBorder(outer, inner, r) {
+  var E = outer[outer.length - 1], P = inner[0];
+  if (Math.abs(E.x - P.x) < 1 && Math.abs(E.y - P.y) < 1) return outer.concat(inner.slice(1));
+  var horiz = Math.abs(E.y - r.y1) < 1 || Math.abs(E.y - r.y2) < 1, k = 10;
+  if (horiz) {
+    var y = E.y + (Math.abs(E.y - r.y1) < 1 ? k : -k), Q = inner[1] || P;
+    return outer.concat([{ x: E.x, y: y }, { x: Q.x, y: y }]).concat(inner.slice(1));
+  }
+  var x = E.x + (Math.abs(E.x - r.x1) < 1 ? k : -k), Q2 = inner[1] || P;
+  return outer.concat([{ x: x, y: E.y }, { x: x, y: Q2.y }]).concat(inner.slice(1));
+}
+function hopRoute(a, b) {
+  if (!DRAFT) return null;
+  var direct = edgeTrace(a, b);
+  if (direct) return direct;
+  var fresh = freshRoute(a, b);
+  var via = function (from, to) { // edge from `from` to a container of `to`, then inside
+    var cs = containersOf(to);
+    for (var i = 0; i < cs.length; i++) {
+      var tr = edgeTrace(from, cs[i]), r = DRAFT.rect[cs[i]], f = freshRoute(from, to);
+      if (!tr || !r || !f) continue;
+      var inner = insidePart(f, r);
+      if (inner && inner.length > 1) return joinAtBorder(tr, inner, r);
+    }
+    return null;
+  };
+  var t = via(a, b);
+  if (t) return t;
+  t = via(b, a); // the container is on the source side (e.g. resource -> NAT gateway)
+  if (t) return t.reverse();
+  return fresh;
 }
 
 /* =====================================================================
@@ -2227,7 +2307,16 @@ document.addEventListener("mouseover", function (ev) {
   if (fi) { var id = fi.getAttribute("data-fid"); if (id !== ST.preview) { endPreview(); previewFinding(id); } }
   else if (ST.preview && !(ev.target.closest && ev.target.closest("#flist"))) endPreview();
 });
-document.addEventListener("mouseleave", function () { endPreview(); });
+/* Leaving the window straight from a hovered item fires no further mousemove, so the graph never sees a
+   mouseout: clear hover state whenever the pointer leaves the page, the map, or the window loses focus. */
+function clearHover() {
+  hideTip(); endPreview();
+  if (cy) cy.elements(".hov").removeClass("hov");
+  var c = document.getElementById("cy"); if (c) c.style.cursor = "";
+}
+document.documentElement.addEventListener("mouseleave", clearHover);
+document.addEventListener("mouseout", function (ev) { if (!ev.relatedTarget) clearHover(); });
+window.addEventListener("blur", clearHover);
 function focusFinding(fid, fromList) {
   var f = M.findById[fid]; if (!f) return;
   ST.preview = null;
@@ -2917,6 +3006,7 @@ cy.on("mouseover", "edge", function (e) {
 });
 cy.on("mouseout", "edge", function (e) { e.target.removeClass("hov"); hideTip(); });
 cy.on("viewport", hideTip);
+$("cy").addEventListener("mouseleave", clearHover);
 
 /* ---------- focus return ---------- */
 function retSel(el) {

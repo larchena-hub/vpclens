@@ -12,6 +12,8 @@ vpclens-report.html
 /*.sarif
 /out.html
 *.report.html
+*-report.html
+*-snapshot.json
 
 # Terraform lab state: contains the account ID, IPs and resource IDs
 .terraform/

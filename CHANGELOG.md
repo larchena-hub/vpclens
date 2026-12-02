@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased: feedback from the real-AWS lab run
+
+- **Fix commands run in every shell.** Double quotes instead of single, and no `$(...)` substitution, so the
+  same line works in bash, zsh, PowerShell and Windows Command Prompt. The default-SG fix now lists one
+  revoke per rule instead of a nested `describe` call. Tested.
+- **Safer, complete fix commands.**
+  - 0.0.0.0/0 hidden in a prefix list gets a complete `modify-managed-prefix-list` command (list ID, version
+    from the scan, entry), the other groups and route tables that use the list, and the narrower alternative.
+  - NACL deny entries get rule numbers that are free and sit just before the entry that currently allows
+    the port, instead of fixed numbers that could collide or land after the allow.
+  - IMDSv2 enforcement warns that software still using IMDSv1 loses credentials (check `MetadataNoToken`).
+  - Flow-log fixes say the bucket placeholder must be replaced.
+- **Attack-path highlights follow the drawn route.** A hop from a gateway to a resource now reuses the
+  gateway's route to the resource's subnet and adds a short leg inside it, instead of being routed in a lane
+  of its own beside the line it stands for.
+- **Hover card no longer sticks** when the pointer leaves the window straight from a map item (also clears
+  the finding-list hover preview).
+- **Verdict panel reorganised:** grade and score as one labelled block, the reason for the grade, findings by
+  severity as their own labelled group, then exposure and a labelled "Scanned" row. axe: 0 violations.
+- **Terraform lab:** `var.instance_type` (new accounts have a 4-vCPU limit: use `t2.micro`), README notes on
+  `PendingVerification` and Windows, and `.gitignore` covers the lab's `*-report.html` / `*-snapshot.json`.
+- README screenshots regenerated.
+
 ## Unreleased — secret hygiene
 
 - **Snapshots no longer store Lambda environment variables.** `list_functions` returns them, and they often hold
