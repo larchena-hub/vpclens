@@ -148,7 +148,7 @@ def test_fix_commands_target_the_offending_rule(demo):
     f = next(f for f in r["findings"] if f["rule_id"] == "EXPOSED-ADMIN" and "prod-bastion" in f["title"])
     assert f["fix_commands"][0].startswith("# ⚠ This removes SSH/RDP from everywhere")
     assert f["fix_commands"][1:] == ["aws ec2 revoke-security-group-ingress --group-id sg-0bastion000000000 "
-                                 "--ip-permissions 'IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=0.0.0.0/0}]'"
+                                 "--ip-permissions \"IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=0.0.0.0/0}]\""
                                  " --region us-west-2"]
 
 
@@ -202,3 +202,35 @@ def test_unused_sg_not_double_reported(demo):
     r = analyze(demo)
     unused = next(f for f in r["findings"] if f["rule_id"] == "SG-UNUSED")
     assert unused["resources"] == ["sg-0loadtest00000000"]
+
+
+def test_fix_commands_run_in_every_shell(demo):
+    """bash, zsh, PowerShell and cmd.exe: no single-quoted arguments and no $(...) substitution."""
+    for f in analyze(demo)["findings"]:
+        for c in f["fix_commands"]:
+            if c.startswith("#"):
+                continue
+            assert "'" not in c and "$(" not in c, c
+
+
+def test_nacl_deny_numbers_precede_the_allow_and_are_free(demo):
+    nacls = {n["NetworkAclId"]: n for n in demo["ec2"]["network_acls"]}
+    for f in analyze(demo)["findings"]:
+        if f["rule_id"] != "NACL-ADMIN-INGRESS":
+            continue
+        for c in f["fix_commands"]:
+            if not c.startswith("aws ec2 create-network-acl-entry"):
+                continue
+            acl = c.split("--network-acl-id ")[1].split()[0]
+            num = int(c.split("--rule-number ")[1].split()[0])
+            ingress = [e for e in nacls[acl]["Entries"] if not e["Egress"]]
+            assert num not in {e["RuleNumber"] for e in ingress}
+            assert num < min(e["RuleNumber"] for e in ingress if e["RuleAction"] == "allow"
+                             and e.get("CidrBlock", e.get("Ipv6CidrBlock")) in ("0.0.0.0/0", "::/0"))
+
+
+def test_default_sg_fix_lists_each_rule(demo):
+    f = next(f for f in analyze(demo)["findings"] if f["rule_id"] == "SG-DEFAULT-HAS-RULES"
+             and "sg-0devdef0000000000" in f["resources"])
+    assert any("revoke-security-group-ingress" in c and "UserIdGroupPairs=[{GroupId=sg-0devdef0000000000}]" in c
+               for c in f["fix_commands"])

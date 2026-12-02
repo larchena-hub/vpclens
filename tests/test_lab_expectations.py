@@ -87,3 +87,12 @@ def test_vpc_level_findings(lab):
     ids = {f["rule_id"] for f in lab["findings"]}
     assert {"VPC-NO-FLOW-LOGS", "SUBNET-AUTO-PUBLIC-IP", "NACL-ADMIN-INGRESS"} <= ids
     assert lab["summary"]["internet_exposed"] == 1
+
+
+def test_prefix_list_fix_is_a_complete_command(lab):
+    """The fix for 0.0.0.0/0 hidden in a prefix list is runnable as-is: list id, version and entry."""
+    f = by(lab, "SG-OPEN-LATENT", "lab-app-sg")[0]
+    cmds = [c for c in f["fix_commands"] if c.startswith("aws ec2 modify-managed-prefix-list")]
+    assert cmds, f["fix_commands"]
+    assert "--prefix-list-id pl-" in cmds[0] and "--current-version " in cmds[0] and "VERSION" not in cmds[0]
+    assert "--remove-entries Cidr=0.0.0.0/0" in cmds[0]

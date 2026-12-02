@@ -1,5 +1,5 @@
 # Deliberately misconfigured lab VPC for trying `vpclens scan` against a real account.
-# Cost: three t3.micro instances (free-tier hours are shared across them) + two public IPv4s (~$0.005/hr each).
+# Cost: three t3.micro instances (var.instance_type) (free-tier hours are shared across them) + two public IPv4s (~$0.005/hr each).
 # No NAT, no RDS. Expected findings are listed in README.md next to this file.
 # DESTROY when done:  terraform destroy
 # By default SSH is open to 0.0.0.0/0 so VPC Lens has something to find; override var.lab_ssh_cidr if you prefer.
@@ -23,6 +23,13 @@ variable "region" {
 variable "lab_ssh_cidr" {
   type    = string
   default = "0.0.0.0/0"
+}
+
+# New AWS accounts start with a 4-vCPU limit on standard instances; three t3.micro need 6.
+# On a new account use: terraform apply -var instance_type=t2.micro  (1 vCPU each)
+variable "instance_type" {
+  type    = string
+  default = "t3.micro"
 }
 
 data "aws_ssm_parameter" "al2023" {
@@ -120,7 +127,7 @@ resource "aws_security_group" "app" {
 
 resource "aws_instance" "bastion" {
   ami                    = data.aws_ssm_parameter.al2023.value
-  instance_type          = "t3.micro"
+  instance_type          = var.instance_type
   subnet_id              = aws_subnet.public.id
   vpc_security_group_ids = [aws_security_group.bastion.id]
   metadata_options {
@@ -131,7 +138,7 @@ resource "aws_instance" "bastion" {
 
 resource "aws_instance" "app" {
   ami                    = data.aws_ssm_parameter.al2023.value
-  instance_type          = "t3.micro"
+  instance_type          = var.instance_type
   subnet_id              = aws_subnet.private.id
   vpc_security_group_ids = [aws_security_group.app.id]
   metadata_options {
@@ -179,7 +186,7 @@ resource "aws_network_acl" "hardened" {
 
 resource "aws_instance" "hardened" {
   ami                         = data.aws_ssm_parameter.al2023.value
-  instance_type               = "t3.micro"
+  instance_type               = var.instance_type
   subnet_id                   = aws_subnet.hardened.id
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.bastion.id]
